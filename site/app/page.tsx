@@ -182,6 +182,30 @@ export default function Home() {
         </figure>
       </section>
 
+      <section className="arc-section arc-care" aria-labelledby="care-heading">
+        <h2 id="care-heading">
+          Autism advocacy and <em>dementia care</em>
+        </h2>
+        <div className="arc-pair">
+          <article>
+            <p className="arc-kicker">2005–2023 · Central Pennsylvania</p>
+            <h3>The Tommy Foundation</h3>
+            <p>{homepage.foundation}</p>
+            <ReadingLink href="/work/the-tommy-foundation">
+              The foundation and the families we served
+            </ReadingLink>
+          </article>
+          <article>
+            <p className="arc-kicker">2020–2024 · Assistive technology</p>
+            <h3>Bestie Bot</h3>
+            <p>{homepage.bestieBot}</p>
+            <ReadingLink href="/work/bestie-bot">
+              Inside Bestie Bot and the funded research
+            </ReadingLink>
+          </article>
+        </div>
+      </section>
+
       <section className="arc-section arc-history" aria-labelledby="frontiers">
         <div className="arc-side">
           <p className="arc-kicker">The chronology</p>
@@ -315,30 +339,6 @@ export default function Home() {
         <div className="arc-actions">
           <ReadingLink href="/now">What I’m investigating now</ReadingLink>
           <ReadingLink href={site.github}>Public code</ReadingLink>
-        </div>
-      </section>
-
-      <section className="arc-section arc-care" aria-labelledby="care-heading">
-        <h2 id="care-heading">
-          Autism advocacy and <em>dementia care</em>
-        </h2>
-        <div className="arc-pair">
-          <article>
-            <p className="arc-kicker">2005–2023 · Central Pennsylvania</p>
-            <h3>The Tommy Foundation</h3>
-            <p>{homepage.foundation}</p>
-            <ReadingLink href="/work/the-tommy-foundation">
-              The foundation and the families we served
-            </ReadingLink>
-          </article>
-          <article>
-            <p className="arc-kicker">2020–2024 · Assistive technology</p>
-            <h3>Bestie Bot</h3>
-            <p>{homepage.bestieBot}</p>
-            <ReadingLink href="/work/bestie-bot">
-              Inside Bestie Bot and the funded research
-            </ReadingLink>
-          </article>
         </div>
       </section>
     </div>

@@ -215,12 +215,12 @@ try {
       const order = await sections
         .locator("h2")
         .evaluateAll((headings) => headings.map((heading) => heading.id));
-      assert.deepEqual(order.slice(0, 3), [
+      assert.deepEqual(order.slice(0, 4), [
         "declaration-heading",
         "lab",
         "community-heading",
+        "care-heading",
       ]);
-      assert.equal(order.at(-1), "care-heading");
       const community = page.getByRole("region", { name: "Lancaster AI" });
       assert.equal(
         await community
