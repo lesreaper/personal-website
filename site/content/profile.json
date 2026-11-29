@@ -8,9 +8,9 @@
     "github": "https://github.com/lesreaper"
   },
   "bios": {
-    "short": "Richard Everts is a researcher, AI engineer, filmmaker, and author. He publicly released the Declaration of Terran Liberty on December 21, 2012, at TerranLiberty.org. He founded Deep SIML Labs, where he studies how embodied systems learn, remember, and make predictions with limited resources.",
+    "short": "Richard Everts is a researcher, AI engineer, filmmaker, and author. He publicly released the Declaration of Terran Liberty on December 21, 2012, at TerranLiberty.org. He founded Lancaster AI in 2017 and leads its community meetups and workshops. At Deep SIML Labs, which he also founded, he studies how embodied systems learn, remember, and make predictions with limited resources.",
     "extended": "Richard Everts studied philosophy at Franklin & Marshall College and has built software professionally since 2010. On December 21, 2012, he publicly released the Declaration of Terran Liberty at TerranLiberty.org. It asked what obligations people might carry toward other life and what liberty might mean for a civilization extending beyond Earth. In 2013, his documentary The United States of Autism brought the voices of families across America to the screen. A decade later, writing as Richard C. Everts, he returned to questions of political authority and consent in On Terran Liberty: Volume 1.",
-    "engineering": "At Bestie Bot, Richard led engineering on systems that combined depth and thermal sensing to help people age at home. As founder and lead AI engineer at Psychic Unicorn, he brought conversational AI to a consumer application for personal reflection. He also shared the practical foundations of computer vision and neural networks through public talks.",
+    "engineering": "At Bestie Bot, Richard led engineering on systems that combined depth and thermal sensing to help people age at home. As founder and lead AI engineer at Psychic Unicorn, he brought conversational AI to a consumer application for personal reflection. In 2017 he founded Lancaster AI to give people in Lancaster County a place to learn together. He continues to organize its meetups and workshops, where his teaching has ranged from a first lesson on neural networks to finding objects in images.",
     "research": "Richard began SIML research in 2024. In 2025 he published the Codex of the Twelve Harmonics as The Operator and announced Deep SIML Labs. He now leads the lab’s program in embodied cognition, efficient computation, and the geometry of information. His work moves between a philosophical question about intelligence and an engineering question he can test in a particular model."
   },
   "timeline": [
@@ -39,9 +39,17 @@
       "featured": true
     },
     {
+      "year": "2017",
+      "title": "Founding Lancaster AI",
+      "description": "I started Lancaster AI so people in Lancaster County could learn about artificial intelligence together. I still lead the group and organize hands-on workshops for local teams.",
+      "href": "/work/lancaster-ai",
+      "label": "Explore Lancaster AI",
+      "featured": true
+    },
+    {
       "year": "2018",
       "title": "Teaching AI in public",
-      "description": "At Lancaster AI, people gathered to work through the building blocks of machine learning together. Those sessions grew into a public record of talks and demonstrations.",
+      "description": "At our first Lancaster AI meetup at Pubforge in January, I introduced perceptrons and Wes Roberts showed how his team used AI at BrandYourself. In the fall, I taught the introductory group at AI Saturdays and Wes led the advanced group.",
       "href": "/speaking",
       "label": "Talks and recordings",
       "featured": false
@@ -186,6 +194,11 @@
       "label": "Psychic Unicorn AI",
       "url": "https://psychicunicorn.com",
       "description": "Richard Everts founded Psychic Unicorn and serves as its lead AI engineer."
+    },
+    {
+      "label": "Lancaster AI",
+      "url": "https://www.lancasterai.com/",
+      "description": "Community meetups and practical AI workshops in Lancaster County, led by Richard since 2017."
     }
   ]
 }

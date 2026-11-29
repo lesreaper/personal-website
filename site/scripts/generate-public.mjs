@@ -117,7 +117,7 @@ const collectionDescriptions = {
   writing:
     "Books and essays connecting personal experience, philosophy, freedom, and human possibility.",
   speaking:
-    "Conference talks, community sessions, and interviews, with verified recordings and source material where available.",
+    "Conference talks, interviews, and community sessions from Lancaster AI, the group Richard founded in 2017 and continues to lead.",
 };
 for (const [category, description] of Object.entries(collectionDescriptions)) {
   await output(
@@ -129,6 +129,11 @@ for (const [category, description] of Object.entries(collectionDescriptions)) {
         ? [narratives.research.description, "", narratives.research.body]
         : [description]),
       `\nCanonical collection: ${site.url}/${category}`,
+      ...(category === "speaking"
+        ? [
+            "\n[Request a Lancaster AI workshop](https://www.lancasterai.com/contact?type=workshop)",
+          ]
+        : []),
       ...entries
         .filter((entry) => entry.category === category)
         .map(

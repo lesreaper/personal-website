@@ -58,7 +58,7 @@ const categories = {
       </>
     ),
     description:
-      "I started explaining computer vision at community meetups in Lancaster. The conversation grew to include simulated worlds, the limits of language models, and what a mind can afford to remember. The recordings and event records follow that progression.",
+      "I founded Lancaster AI in 2017. I taught perceptrons at our first meetup and came back the next month to introduce computer vision. I still lead the group. My talks elsewhere have taken me from simulated worlds to the question of what a mind can afford to remember.",
   },
 };
 export function generateStaticParams() {
@@ -110,6 +110,14 @@ export default async function CategoryPage({
           </p>
           <h1>{data.title}</h1>
           <p>{data.description}</p>
+          {key === "speaking" && (
+            <a
+              className="text-link"
+              href="https://www.lancasterai.com/contact?type=workshop"
+            >
+              Request a Lancaster AI workshop <Arrow diagonal />
+            </a>
+          )}
           <div className="intro-rule">
             <span>
               {String(entries.length).padStart(2, "0")} RECORDS IN THE

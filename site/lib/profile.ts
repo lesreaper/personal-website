@@ -60,9 +60,23 @@ export const person = {
       },
     },
   ],
-  affiliation: {
-    "@type": "Organization",
-    name: "Deep SIML Labs",
-    url: "https://www.siml.life",
-  },
+  affiliation: [
+    {
+      "@type": "Organization",
+      name: "Deep SIML Labs",
+      url: "https://www.siml.life",
+    },
+    {
+      "@type": "OrganizationRole",
+      roleName: "Founder and lead organizer",
+      startDate: "2017",
+      affiliation: {
+        "@type": "EducationalOrganization",
+        name: "Lancaster AI",
+        url: "https://www.lancasterai.com/",
+        foundingDate: "2017",
+        founder: { "@id": site.url + "/#person" },
+      },
+    },
+  ],
 };

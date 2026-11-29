@@ -15,3 +15,7 @@ A finger can shorten against a load, then relax. That motion gives us a referenc
 ## Who can help answer it?
 
 I welcome conversations with people who have a workload we can benchmark, a biological reference we can test against, or experience measuring unfamiliar materials. A well-chosen comparison can change the direction of a project. [Contact Deep SIML Labs](https://www.siml.life/contact) · [Find me](/contact)
+
+## Learning together in Lancaster
+
+I still organize Lancaster AI meetups. If you’re nearby, bring a question you’d like to work through or suggest a topic for a future session. [Find the next Lancaster AI meetup](https://www.lancasterai.com/community#events)

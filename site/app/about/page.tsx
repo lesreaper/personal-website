@@ -43,6 +43,9 @@ export default function About() {
           </ReadingLink>
           <h3>Listening and building</h3>
           <p>{bios.engineering}</p>
+          <ReadingLink href="/work/lancaster-ai">
+            Teaching at Lancaster AI
+          </ReadingLink>
           <p>
             His <a href="/film">documentary work</a>,{" "}
             <a href="/work/bestie-bot">Bestie Bot</a>, and{" "}

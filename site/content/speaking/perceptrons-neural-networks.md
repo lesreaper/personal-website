@@ -4,18 +4,17 @@ slug: "perceptrons-neural-networks"
 category: "speaking"
 kind: "Community talk"
 date: "2018"
-dateLabel: "Lancaster AI · 2018"
-status: "Talk record"
-summary: "An introductory session from the first Lancaster AI meetup."
+dateLabel: "Lancaster AI · January 2018"
+status: "Recorded talk"
+summary: "Richard introduced perceptrons at Lancaster AI’s first meetup at Pubforge."
 topics: ["AI foundations", "Neural networks", "Community education"]
 role: "Speaker"
 authors: ["Richard Everts"]
-sources: [{"label": "Richard’s first meetup recap", "url": "https://www.linkedin.com/pulse/first-lancaster-ai-meetup-blast-richard-everts"}]
-related: ["intro-computer-vision", "looking-at-yolo-v2"]
+videoId: "d7i0QJYsEcs"
+sources: [{"label": "Richard’s talk in the January livestream", "url": "https://youtu.be/d7i0QJYsEcs?t=5m25s"}, {"label": "Richard’s first meetup recap", "url": "https://www.linkedin.com/pulse/first-lancaster-ai-meetup-blast-richard-everts"}, {"label": "Lancaster AI teaching archive", "url": "https://www.lancasterai.com/resources"}]
+related: ["lancaster-ai", "intro-computer-vision", "looking-at-yolo-v2"]
 ---
 
 ## Starting with the foundations
 
-Richard gave an introduction to perceptrons and neural networks at Lancaster AI's first meetup. The event paired foundational teaching with a talk from Wes Roberts on applied AI.
-
-His February 2018 recap records the talk and the group's effort to stream sessions publicly. This entry preserves the educational work; an exact recording link has not yet been verified.
+At the first [Lancaster AI](/work/lancaster-ai) meetup, held at Pubforge in January 2018, Richard introduced the perceptron as a building block of a neural network. Wes Roberts followed with an account of how his team used AI at BrandYourself. [Watch Richard’s talk from 5:25](https://youtu.be/d7i0QJYsEcs?t=5m25s).
