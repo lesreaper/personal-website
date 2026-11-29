@@ -2,31 +2,57 @@
 title: "Bestie Bot"
 slug: "bestie-bot"
 category: "work"
-kind: "Applied AI and engineering"
+kind: "Assistive technology and AI research"
 date: "2020"
 dateLabel: "2020–2024"
 status: "Selected career work"
-summary: "Spatial AI, multimodal sensing, and software systems built around people aging at home."
-topics: ["Applied AI", "Computer vision", "Full-stack engineering"]
-role: "Co-founder, technical leader, and principal investigator"
+summary: "Richard Everts and Sugey Cruz co-founded Bestie Bot to help people age at home, including people living with Alzheimer’s disease and related dementias. Richard led the engineering team and the federally funded research behind Bestie II."
+topics: ["Dementia caregiving", "Assistive technology", "Computer vision", "Full-stack engineering"]
+role: "Co-founder, CEO, CTO, and principal investigator"
 authors: ["Richard Everts"]
-sources: [{"label": "PennAITech pilot selection", "url": "https://almanac.upenn.edu/volume-69-number-16"}, {"label": "PennAITech September 2023 newsletter", "url": "https://www.pennaitech.org/_files/ugd/197d7a_c0a994b2fb344005965c02f2f37b0c61.pdf"}, {"label": "Patent record", "url": "https://patents.google.com/patent/US11388238B2/en"}, {"label": "Public profile", "url": "https://www.linkedin.com/in/richeverts"}]
+sources:
+  - label: "Bestie Bot’s archived team and mission"
+    url: "https://web.archive.org/web/20210227131430/https://www.bestiebot.com/about-us/"
+  - label: "Original Bestie I product documentation"
+    url: "https://web.archive.org/web/20210626031706/https://bestiebot.com/products/bestie-i"
+  - label: "Penn Nursing’s 2022 pilot award announcement"
+    url: "https://www.nursing.upenn.edu/live/news/2224-penn-collaboratory-to-fund-more-than-21m-in-grants"
+  - label: "PennAITech’s September 2023 interview with Richard"
+    url: "https://www.pennaitech.org/_files/ugd/197d7a_c0a994b2fb344005965c02f2f37b0c61.pdf"
+  - label: "a2 National Symposium pitch competition finalists"
+    url: "https://www.a2collective.ai/blog-posts/meet-the-finalists-presenting-in-the-a2-national-symposium-pitch-competition"
+  - label: "LancasterOnline’s March 2024 sponsored feature on Bestie Bot"
+    url: "https://lancasteronline.com/sponsored/lancaster-based-bestie-bot-uses-ai-to-help-those-aging-in-place/article_b24ac65c-db1e-11ee-8a2e-57f7a201c54e.html"
+  - label: "US patent 11,388,238, granted July 12, 2022"
+    url: "https://patents.google.com/patent/US11388238B2/en"
 featured: true
-related: ["situational-awareness-patent", "llms-and-aging", "deep-siml-labs"]
+related: ["the-tommy-foundation", "situational-awareness-patent", "llms-and-aging"]
 ---
 
-## Technology in a lived environment
+## A question we took home
 
-At Bestie Bot, Richard worked on AI systems combining spatial understanding, thermal and depth sensing, and software for home monitoring and telehealth. The engineering question was practical: how can a system interpret a changing environment in a way that supports people and caregivers?
+Sugey Cruz and I started Bestie Bot after years of working alongside families at The Tommy Foundation. As parents and caregivers ourselves, we knew what it meant to learn someone’s routines well enough to notice when something had changed. Families caring for a parent with Alzheimer’s or another dementia recognized the same problem. How could they tell when someone needed help, especially when they couldn’t be in the room? Our first experiments took place in my garage. [Our work at The Tommy Foundation](/work/the-tommy-foundation)
 
-His full-time work from 2020 to 2024 included technical leadership, AI architecture, full-stack development, and engineering management. The work spanned Python services, web and mobile applications, edge hardware, multimodal retrieval, and deployment and evaluation pipelines.
+## Bestie I and the home hub
 
-## Research with institutional partners
+Bestie I connected to the lights and sensors people already had on a Philips Hue system. It learned patterns locally. A light coming on for a trip to the bathroom at three in the morning might be routine in one household and unusual in another. The hub kept a history of those events, and its web API gave owners access to their own data. I wrote a guide showing developers how to read it from a computer on the same home network. [My 2020 guide to the local API](https://web.archive.org/web/20210213030850/https://www.bestiebot.com/2020/11/09/local-web-api-introduction-for-the-bestie-i/)
 
-Penn's December 2022 announcement names Richard as principal investigator for the Bestie Bot project, RGBd + Thermal Computer Vision Platform for Home Monitoring and Telehealth. It was selected through PennAITech's competitive pilot program, supported by the National Institute on Aging.
+## The a2 award and Bestie II
 
-PennAITech's September 2023 newsletter identifies Richard as a co-founder and CEO. His leadership also encompassed CTO and principal engineering responsibilities, linking the product's architecture with the work of its engineering team.
+We funded the early work ourselves. In 2022 I secured an a2 Pilot Award for Bestie Bot and served as principal investigator. PennAITech selected our home-monitoring and telehealth project for the first cohort of the program, which the National Institute on Aging funded. [Penn Nursing’s award announcement](https://www.nursing.upenn.edu/live/news/2224-penn-collaboratory-to-fund-more-than-21m-in-grants)
 
-## From sensing to representation
+I remember Bestie Bot being selected as a top-ten funding recipient. We completed the full Small Business Innovation Research (SBIR) paperwork for our subaward through the program. The grant funded Bestie II, which combined stereo vision for depth with thermal sensing.
 
-The related patent documents a multi-sensor approach to situational awareness. Together, these records show a sustained interest in connecting AI architecture with physical context and human needs.
+A person on the floor might have fallen or might be playing with a pet. That distinction mattered to a caregiver deciding whether to call for help. Our team developed the camera and the software to interpret movement, flag possible falls, and follow changes in mobility over time. To protect privacy, the device processed images on the camera and sent text to a hub in the home. A household could opt into remote alerts for a caregiver. By early 2024 the dashboard could save a temperature reading for a future visit, and we were preparing the camera systems for pilot installations.
+
+## Leading the engineering team
+
+Sugey led the company’s work with customers. As CEO and CTO, I managed a distributed team of 30-plus engineers and worked as its principal full-stack AI engineer. I built Python services that handled events from NVIDIA devices in the home and a retrieval system that could use thermal and depth-camera data together. My patent describes how observations from different sensors can share a representation of a place as it changes over time. That work informed our Erana Engine. [Read the patent record](/research/situational-awareness-patent)
+
+For elder-care facilities and research partners, I delivered web and mobile applications built with React, Next.js, and React Native. I led the work connecting language models and computer vision to digital models of physical spaces for telehealth. Before rolling software out more widely, we evaluated it, released it to a small group, and monitored how it ran.
+
+## Sharing the work
+
+Bestie Bot was a finalist in the inaugural a2 National Symposium pitch competition in 2023. That September, PennAITech featured our project in an interview about fall monitoring, mobility testing, and remote temperature checks. Later that year I joined a Johns Hopkins symposium on what language models might offer older adults and caregivers. [PennAITech interview, page 7](https://www.pennaitech.org/_files/ugd/197d7a_c0a994b2fb344005965c02f2f37b0c61.pdf#page=7) · [Johns Hopkins symposium](/speaking/llms-and-aging)
+
+In March 2024, Sugey and I spoke to LancasterOnline for a sponsored feature about the families who inspired the work and what Bestie II could do. That month I also joined WITF’s *The Spark* for a broader conversation about AI and the future of work. [LancasterOnline feature](https://lancasteronline.com/sponsored/lancaster-based-bestie-bot-uses-ai-to-help-those-aging-in-place/article_b24ac65c-db1e-11ee-8a2e-57f7a201c54e.html) · [WITF interview](/speaking/ai-and-work-on-the-spark)

@@ -22,9 +22,13 @@ const declaration = entries.find(
 const declarationUrl = site.url + toHref(declaration);
 const book = entries.find((entry) => entry.slug === "on-terran-liberty");
 const bookUrl = site.url + toHref(book);
-const fullBiography = [bios.extended, bios.engineering, bios.research]
-  .filter(Boolean)
-  .join("\n\n");
+const fullBiography = [
+  bios.extended,
+  bios.foundation,
+  bios.bestieBot,
+  bios.engineering,
+  bios.research,
+].join("\n\n");
 const chronology = timeline
   .map(({ year, title, description, href, label }) =>
     [
@@ -113,7 +117,7 @@ await output(
 const collectionDescriptions = {
   research:
     "Papers, experiments, technical notes, and philosophical foundations. Each record preserves its authorship, sources, and publication status.",
-  work: "Selected systems, products, and creative projects, with Richard Everts's role and the evidence behind the work.",
+  work: "Richard Everts’s work in Central Pennsylvania disability advocacy, dementia care technology, AI, and film, with sources for his role in each project.",
   writing:
     "Books and essays connecting personal experience, philosophy, freedom, and human possibility.",
   speaking:
@@ -182,6 +186,8 @@ const aboutMarkdown = [
   `\n## The Operator and the SIML Codex\nRichard Everts publishes as The Operator. The [original repository](${operator.repository}) credits this name in its [README](${operator.readme}): “${operator.byline}”. Richard identifies The Operator as his author identity on this website.`,
   "\n## Selected timeline",
   chronology,
+  "\n## Research, invention, and recognition",
+  ...profile.credentials.recognition.map((item) => `- ${item}`),
   "\n## Project websites and original sources",
   ...externalLinks.map(
     (link) => `- [${link.label}](${link.url}): ${link.description}`,

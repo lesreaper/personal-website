@@ -23,7 +23,7 @@ const categories = {
   },
   work: {
     label: "Work",
-    eyebrow: "SELECTED WORK / 2010—PRESENT",
+    eyebrow: "SELECTED WORK / 2005—PRESENT",
     title: (
       <>
         Curiosity,
@@ -32,7 +32,7 @@ const categories = {
       </>
     ),
     description:
-      "Making a film meant listening across a country. At Bestie Bot, listening meant building sensors and understanding what they could miss. These projects show the work I took on, the people I worked with, and what we made.",
+      "At The Tommy Foundation, I worked with families across Central Pennsylvania. At Bestie Bot, I led engineers building tools for people caring for a loved one at home. This collection follows that work alongside my films, software, and research.",
   },
   writing: {
     label: "Writing",

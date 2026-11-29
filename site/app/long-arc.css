@@ -215,6 +215,7 @@
 }
 .arc-side h2,
 .arc-side h1,
+.arc-care h2,
 .arc-lab h2,
 .arc-works h2,
 .arc-codex h2,
@@ -313,6 +314,12 @@
 .arc-works {
   background: var(--arc-paper);
   color: var(--arc-ink);
+}
+.arc-care {
+  border-bottom: 1px solid var(--line);
+}
+.arc-care h2 {
+  margin-top: 0;
 }
 .arc-pair {
   display: grid;

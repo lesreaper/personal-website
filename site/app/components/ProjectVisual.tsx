@@ -21,6 +21,7 @@ export default function ProjectVisual({
   const artwork: Record<string, string> = {
     "deep-siml-labs": "work-siml",
     "bestie-bot": "work-bestie",
+    "the-tommy-foundation": "work-film",
     "lancaster-ai": "work-talks",
     "psychic-unicorn": "work-talks",
     eranaos: "work-bestie",

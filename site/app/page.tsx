@@ -36,7 +36,7 @@ export default function Home() {
             <em>Questioning the future.</em>
           </h1>
           <p className="arc-roles">
-            Researcher. AI Engineer. Filmmaker. Author.
+            Researcher. AI Engineer. Disability Advocate. Filmmaker. Author.
           </p>
           <ReadingLink href="#declaration">
             Begin with the declaration
@@ -94,6 +94,44 @@ export default function Home() {
           <ReadingLink href={declaration}>
             Read the original declaration
           </ReadingLink>
+        </div>
+      </section>
+
+      <section className="arc-section arc-care" aria-labelledby="care-heading">
+        <h2 id="care-heading">
+          Autism advocacy and <em>dementia care</em>
+        </h2>
+        <div className="arc-pair">
+          <article>
+            <p className="arc-kicker">2005–2023 · Central Pennsylvania</p>
+            <h3>The Tommy Foundation</h3>
+            <p>
+              Sugey Cruz-Everts and I started the foundation in Lancaster. She
+              served as president and I served as vice president. We helped
+              thousands of children, trained more than 100 doctors and medical
+              teams, and welcomed thousands to the Edge of Autism Walk and
+              Festival. Families who came to us for help with a school meeting
+              could also find a college buddy for their child.
+            </p>
+            <ReadingLink href="/work/the-tommy-foundation">
+              The foundation and the families we served
+            </ReadingLink>
+          </article>
+          <article>
+            <p className="arc-kicker">2020–2024 · Assistive technology</p>
+            <h3>Bestie Bot</h3>
+            <p>
+              Sugey and I brought that caregiving experience to Bestie Bot. I
+              led a team of more than 30 engineers building tools for people
+              aging at home and the people caring for them. I secured the a2
+              Pilot Award and led our research into how depth and thermal
+              sensors could alert caregivers to falls in the homes of people
+              living with Alzheimer’s disease and related dementias.
+            </p>
+            <ReadingLink href="/work/bestie-bot">
+              Inside Bestie Bot and the funded research
+            </ReadingLink>
+          </article>
         </div>
       </section>
 
@@ -228,11 +266,9 @@ export default function Home() {
           </article>
         </div>
         <p className="arc-work-thread">
-          In engineering, those questions about agency have taken practical
-          forms. I led work on assistive sensing at{" "}
-          <a href="/work/bestie-bot">Bestie Bot</a> and founded{" "}
+          My engineering work also includes{" "}
           <a href="/work/psychic-unicorn">Psychic Unicorn</a>, where I serve as
-          lead AI engineer. Other parts of that history live in the{" "}
+          founder and lead AI engineer. Other parts of that history live in the{" "}
           <a href="/work">project collection</a> and{" "}
           <a href="/speaking">public talks</a>.
         </p>

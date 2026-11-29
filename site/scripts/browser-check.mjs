@@ -345,6 +345,24 @@ try {
       );
     },
   );
+  await check(
+    "the homepage connects both caregiving projects to their public records",
+    async () => {
+      for (const [slug, title] of [
+        ["the-tommy-foundation", "The Tommy Foundation"],
+        ["bestie-bot", "Bestie Bot"],
+      ]) {
+        await visit("/");
+        const section = page.getByRole("region", {
+          name: /autism advocacy and dementia care/i,
+        });
+        const path = `/work/${slug}`;
+        await section.locator(`a[href="${path}"]`).click();
+        await page.waitForURL(base + path);
+        assert.equal(await page.locator("main h1").innerText(), title);
+      }
+    },
+  );
   await check("resume page and every download are withdrawn", async () => {
     for (const path of [
       "/resume",

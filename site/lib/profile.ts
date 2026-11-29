@@ -10,6 +10,11 @@ export const {
   externalLinks,
 } = profile;
 
+const cofounders = [
+  { "@type": "Person", "@id": site.url + "/#person", name: site.name },
+  { "@type": "Person", name: "Sugey Cruz-Everts", alternateName: "Sugey Cruz" },
+];
+
 export const person = {
   "@context": "https://schema.org",
   "@type": "Person",
@@ -24,6 +29,8 @@ export const person = {
     "Simulation",
     "Software engineering",
     "Documentary filmmaking",
+    "Autism and disability advocacy",
+    "Assistive technology for dementia care",
     "Philosophy",
   ],
   alumniOf: {
@@ -61,6 +68,30 @@ export const person = {
     },
   ],
   affiliation: [
+    {
+      "@type": "OrganizationRole",
+      roleName: "Co-founder and vice president",
+      startDate: "2005",
+      endDate: "2023",
+      affiliation: {
+        "@type": "Organization",
+        name: "The Tommy Foundation",
+        founder: cofounders,
+        url: site.url + "/work/the-tommy-foundation",
+      },
+    },
+    {
+      "@type": "OrganizationRole",
+      roleName: "Co-founder, CEO, CTO, principal full-stack AI engineer, and engineering manager",
+      startDate: "2020",
+      endDate: "2024",
+      affiliation: {
+        "@type": "Organization",
+        name: "Bestie Bot",
+        founder: cofounders,
+        url: site.url + "/work/bestie-bot",
+      },
+    },
     {
       "@type": "Organization",
       name: "Deep SIML Labs",

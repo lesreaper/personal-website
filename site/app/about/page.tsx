@@ -19,7 +19,7 @@ export default function About() {
             <br />
             <em>Everts</em>
           </h1>
-          <p>Researcher. AI Engineer. Filmmaker. Author.</p>
+          <p>Researcher. AI Engineer. Disability Advocate. Filmmaker. Author.</p>
           <ReadingLink href="/timeline">Follow the timeline</ReadingLink>
         </div>
         <figure className="portrait">
@@ -41,16 +41,32 @@ export default function About() {
           <ReadingLink href="/writing/declaration-of-terran-liberty">
             Read the 2012 declaration
           </ReadingLink>
-          <h3>Listening and building</h3>
+          <h3>The Tommy Foundation</h3>
+          <p>{bios.foundation}</p>
+          <ReadingLink href="/work/the-tommy-foundation">
+            The foundation’s work in Central Pennsylvania
+          </ReadingLink>
+          <p>
+            Richard and Sugey produced{" "}
+            <a href="/film">
+              <em>The United States of Autism</em>
+            </a>{" "}
+            through the foundation. Richard directed and edited the film,
+            bringing families across the country into the conversation.
+          </p>
+          <h3>Bestie Bot</h3>
+          <p>{bios.bestieBot}</p>
+          <ReadingLink href="/work/bestie-bot">
+            Dementia care research and engineering at Bestie Bot
+          </ReadingLink>
+          <h3>Teaching and building AI</h3>
           <p>{bios.engineering}</p>
           <ReadingLink href="/work/lancaster-ai">
             Teaching at Lancaster AI
           </ReadingLink>
           <p>
-            His <a href="/film">documentary work</a>,{" "}
-            <a href="/work/bestie-bot">Bestie Bot</a>, and{" "}
-            <a href="/work/psychic-unicorn">Psychic Unicorn</a> all put him in
-            contact with how differently people interpret the same information.
+            Explore the design and engineering behind{" "}
+            <a href="/work/psychic-unicorn">Psychic Unicorn</a>.
           </p>
           <h3>Deep SIML Labs</h3>
           <p>{bios.research}</p>

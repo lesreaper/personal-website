@@ -5,7 +5,7 @@ import ReadingLink from "../components/ReadingLink";
 export const metadata: Metadata = {
   title: "Timeline — One Life. Many Frontiers.",
   description:
-    "Richard Everts’ chronology, from software engineering and the 2012 Declaration of Terran Liberty to documentary filmmaking, philosophy, AI, and Deep SIML Labs.",
+    "Richard Everts’s timeline begins with The Tommy Foundation in 2005 and follows his documentary, the Declaration of Terran Liberty, Lancaster AI, Bestie Bot’s dementia care research, and Deep SIML Labs.",
   alternates: {
     canonical: "/timeline",
     types: { "text/markdown": "/timeline.md" },
