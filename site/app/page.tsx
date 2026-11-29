@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 };
 const declarationDate = "2012-12-21";
 const declaration = "/writing/declaration-of-terran-liberty";
+const { lancasterAI } = homepage;
 
 export default function Home() {
   return (
@@ -93,10 +94,10 @@ export default function Home() {
 
       <section
         id="selected-work"
-        className="arc-lab arc-section"
+        className="arc-section arc-feature"
         aria-labelledby="lab"
       >
-        <div className="arc-lab-main">
+        <div className="arc-feature-copy">
           <p className="arc-kicker">Current research</p>
           <h2 id="lab">
             Deep SIML <em>Labs</em>
@@ -141,12 +142,44 @@ export default function Home() {
       </section>
 
       <section
-        className="arc-section arc-community"
+        id="lancaster-ai"
+        className="arc-section arc-feature arc-community"
         aria-labelledby="community-heading"
       >
-        <h2 id="community-heading">Lancaster AI</h2>
-        <p>{homepage.lancasterAI}</p>
-        <ReadingLink href="/work/lancaster-ai">Meet Lancaster AI</ReadingLink>
+        <div className="arc-feature-copy">
+          <p className="arc-kicker">Community education</p>
+          <h2 id="community-heading">
+            Lancaster <em>AI</em>
+          </h2>
+          <p className="arc-deck">{lancasterAI.lead}</p>
+          <p>{lancasterAI.body}</p>
+          <div className="arc-actions">
+            <ReadingLink href="/work/lancaster-ai">
+              Meet Lancaster AI
+            </ReadingLink>
+            <ReadingLink href={lancasterAI.meetupsUrl}>
+              Find a meetup
+            </ReadingLink>
+          </div>
+        </div>
+        <figure className="arc-community-photo">
+          <img
+            src={lancasterAI.photo.src}
+            alt={lancasterAI.photo.alt}
+            width="625"
+            height="500"
+            loading="lazy"
+          />
+          <figcaption>
+            {lancasterAI.photo.caption}
+            <small>
+              Photo by{" "}
+              <a href={lancasterAI.photo.creditUrl}>
+                {lancasterAI.photo.credit}
+              </a>
+            </small>
+          </figcaption>
+        </figure>
       </section>
 
       <section className="arc-section arc-history" aria-labelledby="frontiers">

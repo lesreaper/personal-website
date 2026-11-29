@@ -221,12 +221,27 @@ try {
         "community-heading",
       ]);
       assert.equal(order.at(-1), "care-heading");
+      const community = page.getByRole("region", { name: "Lancaster AI" });
       assert.equal(
-        await page
-          .getByRole("region", { name: "Lancaster AI" })
-          .getByRole("link")
+        await community
+          .getByRole("link", { name: "Meet Lancaster AI" })
           .getAttribute("href"),
         "/work/lancaster-ai",
+      );
+      const photo = community.locator("figure");
+      await photo.locator("img").evaluate((image) => {
+        image.scrollIntoView();
+        return image.decode();
+      });
+      assert.match(
+        await photo.locator("figcaption").innerText(),
+        /Pubforge, January 18, 2024/,
+      );
+      assert.match(
+        await photo
+          .getByRole("link", { name: /Connor Hollinger/ })
+          .getAttribute("href"),
+        /^https:\/\/lancasteronline\.com\//,
       );
       await feature
         .getByRole("link", { name: /original declaration/i })

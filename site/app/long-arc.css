@@ -194,7 +194,7 @@
 }
 .arc-prose,
 .arc-side > p:not(.arc-kicker),
-.arc-lab-main > p:not(.arc-kicker),
+.arc-feature-copy > p:not(.arc-kicker),
 .arc-lab-result div > p:not(.arc-kicker),
 .arc-pair article > p:not(.arc-kicker),
 .arc-work-thread,
@@ -216,7 +216,7 @@
 .arc-side h2,
 .arc-side h1,
 .arc-care h2,
-.arc-lab h2,
+.arc-feature h2,
 .arc-works h2,
 .arc-codex h2,
 .arc-future h2 {
@@ -266,19 +266,19 @@
 .arc-full-history h1 {
   font-size: clamp(53px, 5.8vw, 96px);
 }
-.arc-lab {
+.arc-feature {
   background: #26342e;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
   align-items: center;
   gap: clamp(44px, 8vw, 130px);
   border-top: 1px solid #637563;
 }
-.arc-lab-main > p:not(.arc-kicker) {
+.arc-feature-copy > p:not(.arc-kicker) {
   max-width: 56ch;
   color: #d7d9cb;
 }
-.arc-lab-main > p.arc-deck {
+.arc-feature-copy > p.arc-deck {
   font: 400 clamp(24px, 2.35vw, 39px)/1.29 var(--serif);
   color: var(--text);
   margin-bottom: 20px;
@@ -289,7 +289,8 @@
   gap: 8px 26px;
   margin-top: 20px;
 }
-.arc-lab-result {
+.arc-lab-result,
+.arc-community-photo {
   background: #1d2722;
   border: 1px solid #647061;
 }
@@ -316,16 +317,32 @@
   color: var(--arc-ink);
 }
 .arc-community {
-  padding-block: clamp(32px, 4vw, 60px);
+  background: #252c25;
   border-bottom: 1px solid var(--line);
 }
-.arc-community h2 {
-  font-size: clamp(32px, 3vw, 48px);
+.arc-community .arc-deck,
+.arc-community-photo figcaption {
+  text-wrap: balance;
 }
-.arc-community p {
-  max-width: 64ch;
-  margin-block: 12px;
-  line-height: 1.6;
+.arc-community-photo {
+  margin: 0;
+}
+.arc-community-photo img {
+  width: 100%;
+}
+.arc-community-photo figcaption {
+  padding: clamp(16px, 1.7vw, 26px);
+  font: 400 clamp(18px, 1.5vw, 23px)/1.35 var(--serif);
+}
+.arc-community-photo small {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font: 400 14px/1.5 var(--sans);
+}
+.arc-community-photo a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 .arc-care {
   border-bottom: 1px solid var(--line);
@@ -414,7 +431,7 @@
 }
 @media (max-width: 760px) {
   .arc-history,
-  .arc-lab,
+  .arc-feature,
   .arc-pair,
   .arc-codex {
     grid-template-columns: 1fr;
@@ -474,7 +491,7 @@
   .arc-year {
     font-size: 12px;
   }
-  .arc-lab-main > p.arc-deck {
+  .arc-feature-copy > p.arc-deck {
     font-size: 28px;
   }
   .arc-future h2 {

@@ -21,6 +21,7 @@ const {
   operator,
   externalLinks,
 } = profile;
+const { lancasterAI } = homepage;
 const publicRoot = path.join(process.cwd(), "public");
 const entries = getEntries();
 const declaration = entries.find(
@@ -167,7 +168,10 @@ await output(
     "\n## The Day the World Was Supposed to End, I Declared a Beginning.",
     releaseRecord,
     `\n## [Deep SIML Labs](${site.url}/research.md)\n\n${homepage.researchBridge}`,
-    `\n## [Lancaster AI](${site.url}/work/lancaster-ai.md)\n\n${homepage.lancasterAI}`,
+    `\n## [Lancaster AI](${site.url}/work/lancaster-ai.md)\n\n${lancasterAI.lead}\n\n${lancasterAI.body}`,
+    `\n[Find a meetup](${lancasterAI.meetupsUrl})`,
+    `\n![${lancasterAI.photo.alt}](${site.url}${lancasterAI.photo.src})`,
+    `\n${lancasterAI.photo.caption} Photo by [${lancasterAI.photo.credit}](${lancasterAI.photo.creditUrl}).`,
     `\n## One Life. Many Frontiers.\n[Read the chronology](${site.url}/timeline.md)`,
     "\n## Explore the work",
     ...narrativeLinks,

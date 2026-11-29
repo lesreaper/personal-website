@@ -8,7 +8,18 @@
     "github": "https://github.com/lesreaper"
   },
   "homepage": {
-    "lancasterAI": "I founded Lancaster AI in 2017 so people in Lancaster County could learn AI together. I still run our meetups and workshops, where I’ve taught everything from a first neural network to detecting objects in images.",
+    "lancasterAI": {
+      "lead": "I founded Lancaster AI in 2017 so people in Lancaster County could learn AI together.",
+      "body": "I still run our meetups and workshops, where I’ve taught everything from a first neural network to detecting objects in images.",
+      "meetupsUrl": "https://www.lancasterai.com/community#events",
+      "photo": {
+        "src": "/images/lancaster-ai-pubforge-2024.jpg",
+        "alt": "Richard Everts gestures toward a projection screen beside the Pubforge banner as attendees look on.",
+        "caption": "Lancaster AI meetup at Pubforge, January 18, 2024.",
+        "credit": "Connor Hollinger | LNP Correspondent",
+        "creditUrl": "https://lancasteronline.com/business/local_business/lancaster-ai-founder-2024-will-be-transformative-year/article_11687b2c-d262-11ee-b2ee-7b49d704e9db.html"
+      }
+    },
     "foundation": "I co-founded The Tommy Foundation in Lancaster in 2005 and served as vice president for 18 years. We helped thousands of children, trained more than 100 doctors and medical teams, and welcomed thousands to the Edge of Autism Walk and Festival. Families who came to us for help with a school meeting could also find a college buddy for their child.",
     "bestieBot": "I co-founded Bestie Bot to help people living with Alzheimer’s disease and related dementias age at home. I ran the company, handled sales and customer relationships, and led a team of more than 30 engineers. I secured the a2 Pilot Award to study how depth and thermal sensors could recognize a fall and alert a caregiver.",
     "researchBridge": "At Bestie Bot, I worked on how a device could distinguish a fall from someone sitting down on the floor. At Deep SIML Labs, I study how an agent learns from its own movements to predict what it will sense next."
