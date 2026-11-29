@@ -16,7 +16,11 @@ export default function Chronology({
           <span className="arc-year">{item.year}</span>
           <div>
             <h3>{item.title}</h3>
-            <p>{item.description}</p>
+            <p>
+              {selected && item.homepageDescription
+                ? item.homepageDescription
+                : item.description}
+            </p>
             <a className="arc-source" href={item.href}>
               {item.label} <Arrow />
             </a>

@@ -146,13 +146,27 @@ for (const route of routes) {
 }
 
 const personId = origin + "/#person";
-const person = jsonLd.get("/about")?.find((node) => node["@id"] === personId);
+const person = jsonLd
+  .get("/about")
+  ?.find((node) => node["@type"] === "ProfilePage")?.mainEntity;
 check(
   person?.["@type"] === "Person" &&
+    person["@id"] === personId &&
     person.name === profile.site.name &&
     person.url === origin + "/about",
   "Canonical Person biography missing",
 );
+for (const file of ["index.html", "index.rsc", "index.md"]) {
+  const artifact = path.join(root, file);
+  if (!existsSync(artifact)) {
+    issues.push(`Missing homepage artifact: ${file}`);
+    continue;
+  }
+  check(
+    !/Sugey/i.test(readFileSync(artifact, "utf8")),
+    `${file}: homepage includes a named co-founder credit`,
+  );
+}
 for (const entry of entries) {
   const route = toHref(entry);
   const work = jsonLd

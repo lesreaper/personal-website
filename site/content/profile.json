@@ -2,16 +2,21 @@
   "site": {
     "url": "https://richeverts.com",
     "name": "Richard Everts",
-    "description": "Richard Everts’s work in autism and disability advocacy at The Tommy Foundation, dementia care technology at Bestie Bot, documentary film, the Declaration of Terran Liberty, and research at Deep SIML Labs.",
+    "description": "Richard Everts studies intelligence through engineering, from home sensors at Bestie Bot to embodied AI at Deep SIML Labs. His work also spans disability advocacy, documentary film, and the Declaration of Terran Liberty.",
     "linkedin": "https://www.linkedin.com/in/richeverts",
     "x": "https://x.com/rich_everts",
     "github": "https://github.com/lesreaper"
   },
+  "homepage": {
+    "foundation": "I co-founded The Tommy Foundation in Lancaster in 2005 and served as vice president for 18 years. We helped thousands of children, trained more than 100 doctors and medical teams, and welcomed thousands to the Edge of Autism Walk and Festival. Families who came to us for help with a school meeting could also find a college buddy for their child.",
+    "bestieBot": "I co-founded Bestie Bot to help people living with Alzheimer’s disease and related dementias age at home. I ran the company, handled sales and customer relationships, and led a team of more than 30 engineers. I secured the a2 Pilot Award to study how depth and thermal sensors could recognize a fall and alert a caregiver.",
+    "researchBridge": "At Bestie Bot, I worked on how a device could distinguish a fall from someone sitting down on the floor. At Deep SIML Labs, I study how an agent learns from its own movements to predict what it will sense next."
+  },
   "bios": {
-    "short": "Richard Everts is a researcher, AI engineer, disability advocate, filmmaker, and author. He served as vice president of The Tommy Foundation from 2005 to 2023 and co-founded Bestie Bot, where he led research on home monitoring for people living with dementia. He publicly released the Declaration of Terran Liberty on December 21, 2012, at TerranLiberty.org. He founded Lancaster AI in 2017 and still leads its meetups and workshops. At Deep SIML Labs, which he founded, he studies how embodied systems learn and remember with limited resources.",
+    "short": "Richard Everts is a researcher, AI engineer, disability advocate, filmmaker, and author. He served as vice president of The Tommy Foundation from 2005 to 2023 and co-founded Bestie Bot, where he led sales, engineering, and research on home monitoring for people living with dementia. He publicly released the Declaration of Terran Liberty on December 21, 2012, at TerranLiberty.org. He founded Lancaster AI in 2017 and still leads its meetups and workshops. At Deep SIML Labs, which he founded, he studies how embodied systems learn and remember with limited resources.",
     "extended": "Richard Everts studied philosophy at Franklin & Marshall College and has built software professionally since 2010. On December 21, 2012, he publicly released the Declaration of Terran Liberty at TerranLiberty.org. It asked what obligations people might carry toward other life and what liberty might mean for a civilization extending beyond Earth. In 2013, his documentary The United States of Autism brought the voices of families across America to the screen. A decade later, writing as Richard C. Everts, he returned to questions of political authority and consent in On Terran Liberty: Volume 1.",
     "foundation": "From 2005 to 2023, Richard served as vice president of The Tommy Foundation, which he co-founded with Sugey Cruz-Everts. In Central Pennsylvania the foundation paired autistic children and teens with college volunteers, trained medical teams, and brought families and local service providers together at the annual Edge of Autism Walk, Expo & Festival. Richard recalls that the foundation helped thousands of children and provided training to more than 100 doctors and medical teams over its lifetime.",
-    "bestieBot": "Richard co-founded Bestie Bot and worked there full time from 2020 to 2024. He led a distributed team of more than 30 engineers building home-monitoring and telehealth tools for people living with Alzheimer’s disease and other forms of dementia. He designed systems that combined depth and thermal sensing, and his team delivered web and mobile applications for elder-care facilities and research partners. Richard secured an a2 Pilot Award through PennAITech and served as principal investigator on Bestie Bot’s subaward.",
+    "bestieBot": "Richard co-founded Bestie Bot and ran its day-to-day operations from 2020 to 2024. He handled sales and customer relationships, led product development, and managed a distributed team of more than 30 engineers. He designed systems that combined depth and thermal sensing to monitor movement at home for people living with Alzheimer’s disease and related dementias. His team delivered web and mobile applications for elder-care facilities and research partners. Richard secured an a2 Pilot Award through PennAITech and served as principal investigator on Bestie Bot’s subaward.",
     "engineering": "Richard founded Lancaster AI in 2017 to give people in Lancaster County a place to learn together. He continues to organize its meetups and workshops, where his teaching has ranged from a first lesson on neural networks to finding objects in images. As founder and lead AI engineer at Psychic Unicorn, he brought conversational AI to a consumer application for personal reflection.",
     "research": "Richard began SIML research in 2024. In 2025 he published the Codex of the Twelve Harmonics as The Operator and announced Deep SIML Labs. He now leads the lab’s program in embodied cognition, efficient computation, and the geometry of information. His work moves between a philosophical question about intelligence and an engineering question he can test in a particular model."
   },
@@ -20,6 +25,7 @@
       "year": "2005–2023",
       "title": "The Tommy Foundation",
       "description": "Sugey Cruz-Everts and I co-founded The Tommy Foundation in Lancaster. As vice president, I helped build programs for autistic children and their families across Central Pennsylvania. Our annual Edge of Autism event brought thousands of people together for a walk, resource expo, and festival.",
+      "homepageDescription": "I co-founded The Tommy Foundation in Lancaster and served as vice president. We helped families across Central Pennsylvania find school support, meet other families, and connect with local services at the Edge of Autism festival.",
       "href": "/work/the-tommy-foundation",
       "label": "Our work at The Tommy Foundation",
       "featured": true
@@ -67,7 +73,7 @@
     {
       "year": "2020–2024",
       "title": "Bestie Bot and dementia care",
-      "description": "I led Bestie Bot’s engineering team and secured an a2 Pilot Award to study home monitoring for people living with dementia. As principal investigator, I worked on how depth and thermal sensors could help caregivers notice changes at home.",
+      "description": "I co-founded Bestie Bot, ran its operations and sales, and led the team that built our home-monitoring technology. I secured the a2 Pilot Award and served as principal investigator, studying how depth and thermal sensors could help caregivers notice changes at home.",
       "href": "/work/bestie-bot",
       "label": "Explore Bestie Bot",
       "featured": true

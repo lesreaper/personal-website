@@ -2,6 +2,7 @@ import profile from "../content/profile.json";
 
 export const {
   site,
+  homepage,
   bios,
   credentials,
   timeline,
@@ -15,13 +16,17 @@ const cofounders = [
   { "@type": "Person", name: "Sugey Cruz-Everts", alternateName: "Sugey Cruz" },
 ];
 
-export const person = {
-  "@context": "https://schema.org",
+export const publisher = {
   "@type": "Person",
   "@id": `${site.url}/#person`,
   name: site.name,
-  alternateName: ["Rich Everts", "Richard C. Everts", "The Operator"],
   url: `${site.url}/about`,
+};
+
+export const person = {
+  "@context": "https://schema.org",
+  ...publisher,
+  alternateName: ["Rich Everts", "Richard C. Everts", "The Operator"],
   description: bios.short,
   sameAs: [site.linkedin, site.x, site.github],
   knowsAbout: [

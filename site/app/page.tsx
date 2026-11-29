@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Chronology from "./components/Chronology";
 import ReadingLink from "./components/ReadingLink";
 import { formatNumericDate } from "../lib/content";
-import { operator, site } from "../lib/profile";
+import { homepage, operator, site } from "../lib/profile";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/", types: { "text/markdown": "/index.md" } },
@@ -105,14 +105,7 @@ export default function Home() {
           <article>
             <p className="arc-kicker">2005–2023 · Central Pennsylvania</p>
             <h3>The Tommy Foundation</h3>
-            <p>
-              Sugey Cruz-Everts and I started the foundation in Lancaster. She
-              served as president and I served as vice president. We helped
-              thousands of children, trained more than 100 doctors and medical
-              teams, and welcomed thousands to the Edge of Autism Walk and
-              Festival. Families who came to us for help with a school meeting
-              could also find a college buddy for their child.
-            </p>
+            <p>{homepage.foundation}</p>
             <ReadingLink href="/work/the-tommy-foundation">
               The foundation and the families we served
             </ReadingLink>
@@ -120,14 +113,7 @@ export default function Home() {
           <article>
             <p className="arc-kicker">2020–2024 · Assistive technology</p>
             <h3>Bestie Bot</h3>
-            <p>
-              Sugey and I brought that caregiving experience to Bestie Bot. I
-              led a team of more than 30 engineers building tools for people
-              aging at home and the people caring for them. I secured the a2
-              Pilot Award and led our research into how depth and thermal
-              sensors could alert caregivers to falls in the homes of people
-              living with Alzheimer’s disease and related dementias.
-            </p>
+            <p>{homepage.bestieBot}</p>
             <ReadingLink href="/work/bestie-bot">
               Inside Bestie Bot and the funded research
             </ReadingLink>
@@ -167,10 +153,8 @@ export default function Home() {
             move?
           </p>
           <p>
-            I founded Deep SIML Labs to study that question in systems with a
-            body, a changing environment, and a finite computational budget. A
-            useful prediction has a physical cost. We can measure parts of that
-            cost in memory, time, and the work a machine performs.
+            {homepage.researchBridge} I founded the lab to measure what those
+            predictions cost in memory, time, and computation.
           </p>
           <div className="arc-actions">
             <ReadingLink href="/research">Explore the research</ReadingLink>

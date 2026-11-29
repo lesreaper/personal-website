@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import { person, site } from "../lib/profile";
+import { publisher, site } from "../lib/profile";
 import "./globals.css";
 import "./long-arc.css";
 export const metadata: Metadata = {
@@ -68,16 +68,16 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@graph": [
-                person,
+                publisher,
                 {
                   "@type": "WebSite",
                   "@id": `${site.url}/#website`,
                   url: site.url,
-                  name: "Richard Everts",
-                  publisher: { "@id": `${site.url}/#person` },
+                  name: site.name,
+                  publisher: { "@id": publisher["@id"] },
                 },
               ],
-            }).replace(/</g, "\u003c"),
+            }).replace(/</g, "\\u003c"),
           }}
         />
       </body>

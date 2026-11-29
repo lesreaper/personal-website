@@ -12,8 +12,15 @@ import {
 const profile = JSON.parse(
   await readFile(new URL("../content/profile.json", import.meta.url), "utf8"),
 );
-const { site, bios, timeline, speakingTopics, operator, externalLinks } =
-  profile;
+const {
+  site,
+  homepage,
+  bios,
+  timeline,
+  speakingTopics,
+  operator,
+  externalLinks,
+} = profile;
 const publicRoot = path.join(process.cwd(), "public");
 const entries = getEntries();
 const declaration = entries.find(
@@ -159,7 +166,11 @@ await output(
     `\nCanonical homepage: ${site.url}`,
     "\n## The Day the World Was Supposed to End, I Declared a Beginning.",
     releaseRecord,
+    "\n## Autism advocacy and dementia care",
+    `\n### [The Tommy Foundation](${site.url}/work/the-tommy-foundation.md)\n\n${homepage.foundation}`,
+    `\n### [Bestie Bot](${site.url}/work/bestie-bot.md)\n\n${homepage.bestieBot}`,
     `\n## One Life. Many Frontiers.\n[Read the chronology](${site.url}/timeline.md)`,
+    `\n## [Deep SIML Labs](${site.url}/research.md)\n\n${homepage.researchBridge}`,
     "\n## Explore the work",
     ...narrativeLinks,
     ...Object.entries(collectionDescriptions).map(
