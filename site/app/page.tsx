@@ -84,58 +84,11 @@ export default function Home() {
               I could not have known where those questions would lead me. More
               than a decade later, I am still pursuing them.
             </p>
-            <p>
-              Jung called a meaningful concurrence <em>synchronicity</em>. That
-              is how I read that December day now. A date people associated with
-              an ending became the date I return to when I trace the beginnings
-              of my work.
-            </p>
           </div>
           <ReadingLink href={declaration}>
             Read the original declaration
           </ReadingLink>
         </div>
-      </section>
-
-      <section className="arc-section arc-care" aria-labelledby="care-heading">
-        <h2 id="care-heading">
-          Autism advocacy and <em>dementia care</em>
-        </h2>
-        <div className="arc-pair">
-          <article>
-            <p className="arc-kicker">2005–2023 · Central Pennsylvania</p>
-            <h3>The Tommy Foundation</h3>
-            <p>{homepage.foundation}</p>
-            <ReadingLink href="/work/the-tommy-foundation">
-              The foundation and the families we served
-            </ReadingLink>
-          </article>
-          <article>
-            <p className="arc-kicker">2020–2024 · Assistive technology</p>
-            <h3>Bestie Bot</h3>
-            <p>{homepage.bestieBot}</p>
-            <ReadingLink href="/work/bestie-bot">
-              Inside Bestie Bot and the funded research
-            </ReadingLink>
-          </article>
-        </div>
-      </section>
-
-      <section className="arc-section arc-history" aria-labelledby="frontiers">
-        <div className="arc-side">
-          <p className="arc-kicker">The chronology</p>
-          <h2 id="frontiers">
-            One Life.
-            <br />
-            <em>Many Frontiers.</em>
-          </h2>
-          <p>
-            A question can disappear from view for years and come back in
-            another form. These are some of the places mine have taken me.
-          </p>
-          <ReadingLink href="/timeline">Full timeline</ReadingLink>
-        </div>
-        <Chronology selected />
       </section>
 
       <section
@@ -185,6 +138,32 @@ export default function Home() {
             </ReadingLink>
           </div>
         </div>
+      </section>
+
+      <section
+        className="arc-section arc-community"
+        aria-labelledby="community-heading"
+      >
+        <h2 id="community-heading">Lancaster AI</h2>
+        <p>{homepage.lancasterAI}</p>
+        <ReadingLink href="/work/lancaster-ai">Meet Lancaster AI</ReadingLink>
+      </section>
+
+      <section className="arc-section arc-history" aria-labelledby="frontiers">
+        <div className="arc-side">
+          <p className="arc-kicker">The chronology</p>
+          <h2 id="frontiers">
+            One Life.
+            <br />
+            <em>Many Frontiers.</em>
+          </h2>
+          <p>
+            A question can disappear from view for years and come back in
+            another form. These are some of the places mine have taken me.
+          </p>
+          <ReadingLink href="/timeline">Full timeline</ReadingLink>
+        </div>
+        <Chronology selected />
       </section>
 
       <section
@@ -303,6 +282,30 @@ export default function Home() {
         <div className="arc-actions">
           <ReadingLink href="/now">What I’m investigating now</ReadingLink>
           <ReadingLink href={site.github}>Public code</ReadingLink>
+        </div>
+      </section>
+
+      <section className="arc-section arc-care" aria-labelledby="care-heading">
+        <h2 id="care-heading">
+          Autism advocacy and <em>dementia care</em>
+        </h2>
+        <div className="arc-pair">
+          <article>
+            <p className="arc-kicker">2005–2023 · Central Pennsylvania</p>
+            <h3>The Tommy Foundation</h3>
+            <p>{homepage.foundation}</p>
+            <ReadingLink href="/work/the-tommy-foundation">
+              The foundation and the families we served
+            </ReadingLink>
+          </article>
+          <article>
+            <p className="arc-kicker">2020–2024 · Assistive technology</p>
+            <h3>Bestie Bot</h3>
+            <p>{homepage.bestieBot}</p>
+            <ReadingLink href="/work/bestie-bot">
+              Inside Bestie Bot and the funded research
+            </ReadingLink>
+          </article>
         </div>
       </section>
     </div>

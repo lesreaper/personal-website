@@ -210,7 +210,24 @@ try {
         await feature.innerText(),
         /publicly released the Declaration of Terran Liberty at TerranLiberty.org/,
       );
-      assert.match(await feature.innerText(), /synchronicity/i);
+      assert.doesNotMatch(await feature.innerText(), /Jung|synchronicity/i);
+      const sections = page.locator(".long-arc > section");
+      const order = await sections
+        .locator("h2")
+        .evaluateAll((headings) => headings.map((heading) => heading.id));
+      assert.deepEqual(order.slice(0, 3), [
+        "declaration-heading",
+        "lab",
+        "community-heading",
+      ]);
+      assert.equal(order.at(-1), "care-heading");
+      assert.equal(
+        await page
+          .getByRole("region", { name: "Lancaster AI" })
+          .getByRole("link")
+          .getAttribute("href"),
+        "/work/lancaster-ai",
+      );
       await feature
         .getByRole("link", { name: /original declaration/i })
         .click();

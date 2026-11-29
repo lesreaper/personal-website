@@ -315,6 +315,18 @@
   background: var(--arc-paper);
   color: var(--arc-ink);
 }
+.arc-community {
+  padding-block: clamp(32px, 4vw, 60px);
+  border-bottom: 1px solid var(--line);
+}
+.arc-community h2 {
+  font-size: clamp(32px, 3vw, 48px);
+}
+.arc-community p {
+  max-width: 64ch;
+  margin-block: 12px;
+  line-height: 1.6;
+}
 .arc-care {
   border-bottom: 1px solid var(--line);
 }

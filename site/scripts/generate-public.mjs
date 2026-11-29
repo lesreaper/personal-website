@@ -166,11 +166,9 @@ await output(
     `\nCanonical homepage: ${site.url}`,
     "\n## The Day the World Was Supposed to End, I Declared a Beginning.",
     releaseRecord,
-    "\n## Autism advocacy and dementia care",
-    `\n### [The Tommy Foundation](${site.url}/work/the-tommy-foundation.md)\n\n${homepage.foundation}`,
-    `\n### [Bestie Bot](${site.url}/work/bestie-bot.md)\n\n${homepage.bestieBot}`,
-    `\n## One Life. Many Frontiers.\n[Read the chronology](${site.url}/timeline.md)`,
     `\n## [Deep SIML Labs](${site.url}/research.md)\n\n${homepage.researchBridge}`,
+    `\n## [Lancaster AI](${site.url}/work/lancaster-ai.md)\n\n${homepage.lancasterAI}`,
+    `\n## One Life. Many Frontiers.\n[Read the chronology](${site.url}/timeline.md)`,
     "\n## Explore the work",
     ...narrativeLinks,
     ...Object.entries(collectionDescriptions).map(
@@ -186,6 +184,10 @@ await output(
           `- [${entry.title}](${site.url}${toHref(entry)}.md): ${entry.summary}`,
       ),
     `\n## Connect\n[LinkedIn](${site.linkedin}) · [X](${site.x})\n`,
+    "\n## Autism advocacy and dementia care",
+    `\n### [The Tommy Foundation](${site.url}/work/the-tommy-foundation.md)\n\n${homepage.foundation}`,
+    `\n### [Bestie Bot](${site.url}/work/bestie-bot.md)\n\n${homepage.bestieBot}`,
+    "",
   ].join("\n"),
 );
 
