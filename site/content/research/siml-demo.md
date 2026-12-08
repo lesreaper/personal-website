@@ -15,6 +15,9 @@ sources:
     url: "https://www.siml.life/research/siml-demo"
   - label: "Runtime and visualizer documentation"
     url: "https://github.com/SIML-Life/siml-release"
+collectionVideo:
+  label: "Watch the July 2025 SIML demo"
+  url: "https://www.youtube.com/watch?v=k8kTcYPU7zQ"
 resources:
   - type: video
     label: "Watch the August 2025 SIML demo"

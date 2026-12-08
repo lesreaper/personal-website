@@ -32,6 +32,7 @@ export type Entry = {
   authors: string[];
   sources: Source[];
   resources?: ResearchResource[];
+  collectionVideo?: Source;
   resourcesFrom?: string;
   paperCredit?: { author: string; date: string; dateLabel: string };
   includeEntry?: string;
@@ -130,10 +131,17 @@ export function formatNumericDate(date: string): string {
   return date.replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$2-$3-$1");
 }
 
-export function resourceMarkdown(entry: Entry): string[] {
-  return (entry.resources ?? []).map(
-    ({ label, url }) => `- [${label}](${url})`,
-  );
+export function collectionFeatureResources(entry: Entry): ResearchResource[] {
+  const resources = entry.resources ?? [];
+  if (!entry.collectionVideo) return resources;
+  return [
+    { type: "video", ...entry.collectionVideo },
+    ...resources.filter((resource) => resource.type !== "video"),
+  ];
+}
+
+export function resourceMarkdown(resources: ResearchResource[]): string[] {
+  return resources.map(({ label, url }) => `- [${label}](${url})`);
 }
 
 export function getMarkdown(entry: Entry): string {
@@ -157,7 +165,7 @@ export function getMarkdown(entry: Entry): string {
           ]
         : []),
       ...(entry.resources?.length
-        ? ["\n## Materials\n", ...resourceMarkdown(entry)]
+        ? ["\n## Materials\n", ...resourceMarkdown(entry.resources)]
         : []),
       ...(entry.originalPublication
         ? [

@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getEntries, isEngineeringFieldNote, toHref } from "../../lib/content";
+import {
+  collectionFeatureResources,
+  getEntries,
+  isEngineeringFieldNote,
+  toHref,
+} from "../../lib/content";
 import Archive from "../components/Archive";
 import { toCardEntry } from "../components/EntryCard";
 import EntryResources from "../components/EntryResources";
@@ -119,8 +124,10 @@ export default async function CategoryPage({
               <h2 id="original-demo">
                 <a href={toHref(demo)}>The original SIML demonstration</a>
               </h2>
-              <p>Follow a SIML agent as it forages in a voxel world.</p>
-              {demo.resources && <EntryResources resources={demo.resources} />}
+              <p>
+                Watch a simulated worm search for root pellets in voxel soil.
+              </p>
+              <EntryResources resources={collectionFeatureResources(demo)} />
               <ReadingLink href="#research-collection">
                 Browse the research collection
               </ReadingLink>

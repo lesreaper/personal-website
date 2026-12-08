@@ -3,6 +3,7 @@ import path from "node:path";
 import sharp from "sharp";
 import matter from "gray-matter";
 import {
+  collectionFeatureResources,
   formatNumericDate,
   getAllEntries,
   getEntries,
@@ -151,7 +152,9 @@ for (const [category, description] of Object.entries(collectionDescriptions)) {
             narratives.research.description,
             "\n## Original SIML demonstration\n",
             ...resourceMarkdown(
-              entries.find((entry) => entry.slug === "siml-demo"),
+              collectionFeatureResources(
+                entries.find((entry) => entry.slug === "siml-demo"),
+              ),
             ),
             "",
             narratives.research.body,
@@ -167,7 +170,9 @@ for (const [category, description] of Object.entries(collectionDescriptions)) {
         .filter((entry) => entry.category === category)
         .flatMap((entry) => [
           `\n## [${entry.title}](${site.url}${toHref(entry)}.md)\n\n${entry.summary}\n\n${entry.dateLabel} · ${entry.kind} · ${entry.status}\nCredit: ${entry.role}\nAuthors: ${entry.authors.join(", ")}`,
-          ...(entry.resources?.length ? ["", ...resourceMarkdown(entry)] : []),
+          ...(entry.resources?.length
+            ? ["", ...resourceMarkdown(entry.resources)]
+            : []),
         ]),
       ...(category === "writing" && fieldNotes.length
         ? [

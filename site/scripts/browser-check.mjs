@@ -363,20 +363,19 @@ try {
   await check(
     "the SIML recording, full paper, and release are one action away",
     async () => {
-      const watch = "https://www.youtube.com/watch?v=BoZ53PlaL74";
-      const embed =
-        'iframe[src^="https://www.youtube-nocookie.com/embed/BoZ53PlaL74"]';
       const pages = [
-        "/research",
-        "/research/siml-demo",
-        "/research/artificial-intelligence-is-for-amateurs",
-        "/research/deep-siml-launch",
+        ["/research", "k8kTcYPU7zQ"],
+        ["/research/siml-demo", "BoZ53PlaL74"],
+        ["/research/artificial-intelligence-is-for-amateurs", "BoZ53PlaL74"],
+        ["/research/deep-siml-launch", "BoZ53PlaL74"],
       ];
       const originalViewport = page.viewportSize();
       try {
         for (const width of [1440, 390]) {
           await page.setViewportSize({ width, height: 900 });
-          for (const route of pages) {
+          for (const [route, videoId] of pages) {
+            const watch = `https://www.youtube.com/watch?v=${videoId}`;
+            const embed = `iframe[src^="https://www.youtube-nocookie.com/embed/${videoId}"]`;
             await visit(route);
             assert.equal(await page.locator(embed).count(), 0, route);
             const feature = page.locator("main .entry-resources").first();
@@ -410,10 +409,15 @@ try {
       const noJs = await browser.newContext({ javaScriptEnabled: false });
       try {
         const reader = await noJs.newPage();
-        for (const route of pages) {
+        for (const [route, videoId] of pages) {
+          const watch = `https://www.youtube.com/watch?v=${videoId}`;
           await reader.goto(base + route);
           assert.ok(
-            await reader.locator(`main a[href="${watch}"]`).first().isVisible(),
+            await reader
+              .locator("main .entry-resources")
+              .first()
+              .locator(`a[href="${watch}"]`)
+              .isVisible(),
             route,
           );
         }
