@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 const declarationDate = "2012-12-21";
 const declaration = "/writing/declaration-of-terran-liberty";
-const { lancasterAI } = homepage;
+const { engineeringFieldNotes, lancasterAI } = homepage;
 
 export default function Home() {
   return (
@@ -36,9 +36,7 @@ export default function Home() {
             <br />
             <em>Questioning the future.</em>
           </h1>
-          <p className="arc-roles">
-            Researcher. AI Engineer. Disability Advocate. Filmmaker. Author.
-          </p>
+          <p className="arc-roles">{site.descriptor}</p>
           <ReadingLink href="#declaration">
             Begin with the declaration
           </ReadingLink>
@@ -139,6 +137,23 @@ export default function Home() {
             </ReadingLink>
           </div>
         </div>
+        <article
+          className="arc-pair arc-field-note"
+          aria-labelledby="field-note-heading"
+        >
+          <div>
+            <p className="arc-kicker">{engineeringFieldNotes.eyebrow}</p>
+            <h3 id="field-note-heading">{engineeringFieldNotes.heading}</h3>
+          </div>
+          <div className="arc-feature-copy">
+            <p>{engineeringFieldNotes.body}</p>
+            <div className="arc-actions">
+              <ReadingLink href={engineeringFieldNotes.href}>
+                {engineeringFieldNotes.linkLabel}
+              </ReadingLink>
+            </div>
+          </div>
+        </article>
       </section>
 
       <section

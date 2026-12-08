@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import {
   getEntries,
   getEntry,
+  isEngineeringFieldNote,
   toHref,
   type Category,
   type Entry,
@@ -25,13 +26,14 @@ export async function generateMetadata({
   const { category, slug } = await params;
   const entry = getEntry(category as Category, slug);
   if (!entry) return {};
-  const shareImage = entry.originalPublication
+  const defaultShareImage = entry.originalPublication
     ? "/declaration-social.png"
     : entry.kind === "Book"
       ? `/images/${entry.slug}.webp`
       : entry.slug === "the-united-states-of-autism"
         ? "/images/united-states-of-autism.webp"
         : "/social.png";
+  const shareImage = entry.socialImage ?? defaultShareImage;
   return {
     title: entry.title,
     description: entry.summary,
@@ -42,8 +44,13 @@ export async function generateMetadata({
       url: toHref(entry),
       type: "article",
       images: [shareImage],
-      ...(entry.originalPublication
-        ? { publishedTime: entry.date, authors: [`${site.url}/about`] }
+      ...(entry.originalPublication || isEngineeringFieldNote(entry)
+        ? {
+            publishedTime: entry.date,
+            authors: entry.authors.map((name) =>
+              name === site.name ? `${site.url}/about` : name,
+            ),
+          }
         : {}),
     },
     twitter: {
@@ -100,6 +107,9 @@ function structured(entry: Entry) {
       : {}),
     ...(entry.kind === "Book"
       ? { image: `${site.url}/images/${entry.slug}.webp` }
+      : {}),
+    ...(entry.socialImage
+      ? { image: new URL(entry.socialImage.url, site.url).href }
       : {}),
     ...(entry.bookEdition
       ? {

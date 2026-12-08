@@ -2,12 +2,20 @@
   "site": {
     "url": "https://richeverts.com",
     "name": "Richard Everts",
-    "description": "Richard Everts studies intelligence through engineering, from home sensors at Bestie Bot to embodied AI at Deep SIML Labs. His work also spans disability advocacy, documentary film, and the Declaration of Terran Liberty.",
+    "descriptor": "AI Researcher. Engineering Leader. Disability Advocate. Filmmaker. Author.",
+    "description": "Richard Everts builds AI systems and leads engineering teams, from home sensors at Bestie Bot to embodied AI at Deep SIML Labs. His work also spans disability advocacy, documentary film, and the Declaration of Terran Liberty.",
     "linkedin": "https://www.linkedin.com/in/richeverts",
     "x": "https://x.com/rich_everts",
     "github": "https://github.com/lesreaper"
   },
   "homepage": {
+    "engineeringFieldNotes": {
+      "eyebrow": "Applied AI / Engineering leadership",
+      "heading": "When writing code stops being the bottleneck.",
+      "body": "I’ve spent years building and managing engineering teams. Today I coordinate autonomous coding agents alongside human engineers. If I can set several agents writing software at once, what happens to the rest of my job? Someone still has to decide what’s worth building and take responsibility when the pieces don’t fit.",
+      "href": "/research/when-writing-code-stops-being-the-bottleneck",
+      "linkLabel": "Read the engineering field notes"
+    },
     "lancasterAI": {
       "lead": "I founded Lancaster AI in 2017 so people in Lancaster County could learn AI together.",
       "body": "I still run our meetups and workshops, where I’ve taught everything from a first neural network to detecting objects in images.",
@@ -25,11 +33,19 @@
     "researchBridge": "At Bestie Bot, I worked on how a device could distinguish a fall from someone sitting down on the floor. At Deep SIML Labs, I study how an agent learns from its own movements to predict what it will sense next."
   },
   "bios": {
-    "short": "Richard Everts is a researcher, AI engineer, disability advocate, filmmaker, and author. He served as vice president of The Tommy Foundation from 2005 to 2023 and co-founded Bestie Bot, where he led sales, engineering, and research on home monitoring for people living with dementia. He publicly released the Declaration of Terran Liberty on December 21, 2012, at TerranLiberty.org. He founded Lancaster AI in 2017 and still leads its meetups and workshops. At Deep SIML Labs, which he founded, he studies how embodied systems learn and remember with limited resources.",
+    "short": "Richard Everts is an AI researcher, engineering leader, disability advocate, filmmaker, and author. He served as vice president of The Tommy Foundation from 2005 to 2023 and co-founded Bestie Bot, where he led sales, engineering, and research on home monitoring for people living with dementia. He publicly released the Declaration of Terran Liberty on December 21, 2012, at TerranLiberty.org. He founded Lancaster AI in 2017 and still leads its meetups and workshops. At Deep SIML Labs, which he founded, he studies how embodied systems learn and remember with limited resources.",
     "extended": "Richard Everts studied philosophy at Franklin & Marshall College and has built software professionally since 2010. On December 21, 2012, he publicly released the Declaration of Terran Liberty at TerranLiberty.org. It asked what obligations people might carry toward other life and what liberty might mean for a civilization extending beyond Earth. In 2013, his documentary The United States of Autism brought the voices of families across America to the screen. A decade later, writing as Richard C. Everts, he returned to questions of political authority and consent in On Terran Liberty: Volume 1.",
     "foundation": "From 2005 to 2023, Richard served as vice president of The Tommy Foundation, which he co-founded with Sugey Cruz-Everts. In Central Pennsylvania the foundation paired autistic children and teens with college volunteers, trained medical teams, and brought families and local service providers together at the annual Edge of Autism Walk, Expo & Festival. Richard recalls that the foundation helped thousands of children and provided training to more than 100 doctors and medical teams over its lifetime.",
     "bestieBot": "Richard co-founded Bestie Bot and ran its day-to-day operations from 2020 to 2024. He handled sales and customer relationships, led product development, and managed a distributed team of more than 30 engineers. He designed systems that combined depth and thermal sensing to monitor movement at home for people living with Alzheimer’s disease and related dementias. His team delivered web and mobile applications for elder-care facilities and research partners. Richard secured an a2 Pilot Award through PennAITech and served as principal investigator on Bestie Bot’s subaward.",
     "engineering": "Richard founded Lancaster AI in 2017 to give people in Lancaster County a place to learn together. He continues to organize its meetups and workshops, where his teaching has ranged from a first lesson on neural networks to finding objects in images. As founder and lead AI engineer at Psychic Unicorn, he brought conversational AI to a consumer application for personal reflection.",
+    "engineeringJudgment": {
+      "heading": "Engineering as a discipline of judgment",
+      "paragraphs": [
+        "Richard’s consulting work has included building enterprise applications and helping customers recover troubled software projects. Teaching user experience research and development has shaped how he approaches those engagements. Before deciding what to repair, he wants to hear what the person using the software was trying to do when it failed.",
+        "At Bestie Bot he interviewed engineers across continents and decided whom to hire. Even as he took on mentorship and performance reviews, he kept a hand in the product, writing Python services that processed events from devices in the home.",
+        "He still designs and builds production AI systems. His work includes distributed cloud infrastructure and the evaluations a team uses to decide whether a change is ready for release. Coordinating autonomous coding agents has given him another reason to study that decision. Several implementations can arrive for review at once, and someone has to judge how well they work together."
+      ]
+    },
     "research": "Richard began SIML research in 2024. In 2025 he published the Codex of the Twelve Harmonics as The Operator and announced Deep SIML Labs. He now leads the lab’s program in embodied cognition, efficient computation, and the geometry of information. His work moves between a philosophical question about intelligence and an engineering question he can test in a particular model."
   },
   "timeline": [

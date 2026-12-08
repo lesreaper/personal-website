@@ -24,6 +24,13 @@ export type Entry = {
   related?: string[];
   externalUrl?: string;
   cover?: string;
+  socialImage?: {
+    url: string;
+    alt: string;
+    width: number;
+    height: number;
+    type: string;
+  };
   originalPublication?: {
     siteName: string;
     url: string;
@@ -72,6 +79,13 @@ export function getEntry(category: Category, slug: string): Entry | undefined {
 
 export function toHref(entry: Pick<Entry, "category" | "slug">): string {
   return `/${entry.category}/${entry.slug}`;
+}
+
+export function isEngineeringFieldNote(entry: Entry): boolean {
+  return (
+    entry.category === "research" &&
+    entry.kind === "Engineering field notes / Applied AI engineering"
+  );
 }
 
 /** Display full publication dates in US order, retaining year-only precision. */

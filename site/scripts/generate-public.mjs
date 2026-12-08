@@ -6,6 +6,7 @@ import {
   formatNumericDate,
   getEntries,
   getMarkdown,
+  isEngineeringFieldNote,
   toHref,
 } from "../lib/content.ts";
 
@@ -21,20 +22,26 @@ const {
   operator,
   externalLinks,
 } = profile;
-const { lancasterAI } = homepage;
+const { engineeringFieldNotes, lancasterAI } = homepage;
 const publicRoot = path.join(process.cwd(), "public");
 const entries = getEntries();
+const fieldNotes = entries.filter(isEngineeringFieldNote);
 const declaration = entries.find(
   (entry) => entry.slug === "declaration-of-terran-liberty",
 );
 const declarationUrl = site.url + toHref(declaration);
 const book = entries.find((entry) => entry.slug === "on-terran-liberty");
 const bookUrl = site.url + toHref(book);
-const fullBiography = [
+const professionalBiography = [
   bios.extended,
   bios.foundation,
   bios.bestieBot,
   bios.engineering,
+].join("\n\n");
+const engineeringJudgment = bios.engineeringJudgment.paragraphs.join("\n\n");
+const fullBiography = [
+  professionalBiography,
+  engineeringJudgment,
   bios.research,
 ].join("\n\n");
 const chronology = timeline
@@ -152,6 +159,14 @@ for (const [category, description] of Object.entries(collectionDescriptions)) {
           (entry) =>
             `\n## [${entry.title}](${site.url}${toHref(entry)}.md)\n\n${entry.summary}\n\n${entry.dateLabel} · ${entry.kind} · ${entry.status}\nCredit: ${entry.role}\nAuthors: ${entry.authors.join(", ")}`,
         ),
+      ...(category === "writing" && fieldNotes.length
+        ? [
+            "\n## From the Research collection\n",
+            ...fieldNotes.map(
+              (entry) => `- [${entry.title}](${site.url}${toHref(entry)}.md)`,
+            ),
+          ]
+        : []),
       "",
     ].join("\n"),
   );
@@ -168,6 +183,8 @@ await output(
     "\n## The Day the World Was Supposed to End, I Declared a Beginning.",
     releaseRecord,
     `\n## [Deep SIML Labs](${site.url}/research.md)\n\n${homepage.researchBridge}`,
+    `\n### ${engineeringFieldNotes.heading}\n\n${engineeringFieldNotes.body}`,
+    `\n[${engineeringFieldNotes.linkLabel}](${site.url}${engineeringFieldNotes.href}.md)`,
     `\n## [Lancaster AI](${site.url}/work/lancaster-ai.md)\n\n${lancasterAI.lead}\n\n${lancasterAI.body}`,
     `\n[Find a meetup](${lancasterAI.meetupsUrl})`,
     `\n![${lancasterAI.photo.alt}](${site.url}${lancasterAI.photo.src})`,
@@ -198,7 +215,9 @@ await output(
 const aboutMarkdown = [
   "# Richard Everts",
   "",
-  fullBiography,
+  professionalBiography,
+  `\n## ${bios.engineeringJudgment.heading}\n\n${engineeringJudgment}`,
+  `\n## Deep SIML Labs\n\n${bios.research}`,
   "\nAlso known as Rich Everts, Richard C. Everts, and The Operator.",
   `\n## The Operator and the SIML Codex\nRichard Everts publishes as The Operator. The [original repository](${operator.repository}) credits this name in its [README](${operator.readme}): “${operator.byline}”. Richard identifies The Operator as his author identity on this website.`,
   "\n## Selected timeline",

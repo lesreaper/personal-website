@@ -47,9 +47,11 @@ A person on the floor might have fallen or might be playing with a pet. That dis
 
 ## Running the company and building the product
 
-As CEO and CTO, I ran Bestie Bot’s day-to-day operations. I handled sales and customer relationships, led product development, and managed a distributed team of more than 30 engineers.
+As CEO and CTO, I ran Bestie Bot’s day-to-day operations and built a distributed team of more than 30 engineers. I recruited across multiple continents, conducted technical interviews, and decided whom to hire. Once engineers joined, I mentored them, gave performance reviews, and set the technical direction for their work.
 
-I also worked as the principal full-stack AI engineer. I built Python services that handled events from NVIDIA devices in the home and a retrieval system that could use thermal and depth-camera data together. My patent describes how observations from different sensors can share a representation of a place as it changes over time. That work informed our Erana Engine. [Read the patent record](/research/situational-awareness-patent)
+I also handled sales and customer relationships. Working with elder-care facilities and research partners helped me decide what the team should deliver next. Take the dashboard’s ability to save a temperature reading for a future visit. That feature reached from the embedded software on the camera through the backend services to the screen where someone would look for the reading again. I coordinated the engineers on both ends of that exchange alongside the people building our infrastructure and computer vision systems.
+
+As principal full-stack AI engineer, I built Python services that handled events from NVIDIA devices in the home and a retrieval system that could use thermal and depth-camera data together. My patent describes how observations from different sensors can share a representation of a place as it changes over time. That work informed our Erana Engine. [Read the patent record](/research/situational-awareness-patent)
 
 For elder-care facilities and research partners, I delivered web and mobile applications built with React, Next.js, and React Native. I led the work connecting language models and computer vision to digital models of physical spaces for telehealth. Before rolling software out more widely, we evaluated it, released it to a small group, and monitored how it ran.
 

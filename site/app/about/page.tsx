@@ -19,7 +19,7 @@ export default function About() {
             <br />
             <em>Everts</em>
           </h1>
-          <p>Researcher. AI Engineer. Disability Advocate. Filmmaker. Author.</p>
+          <p>{site.descriptor}</p>
           <ReadingLink href="/timeline">Follow the timeline</ReadingLink>
         </div>
         <figure className="portrait">
@@ -68,6 +68,10 @@ export default function About() {
             Explore the design and engineering behind{" "}
             <a href="/work/psychic-unicorn">Psychic Unicorn</a>.
           </p>
+          <h3>{bios.engineeringJudgment.heading}</h3>
+          {bios.engineeringJudgment.paragraphs.map((paragraph) => (
+            <p key={paragraph}>{paragraph}</p>
+          ))}
           <h3>Deep SIML Labs</h3>
           <p>{bios.research}</p>
           <p>

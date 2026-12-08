@@ -5,6 +5,7 @@ import { chromium } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 const declarationPath = "/writing/declaration-of-terran-liberty";
+const fieldNotesPath = "/research/when-writing-code-stops-being-the-bottleneck";
 const base = process.env.TEST_BASE_URL ?? "http://127.0.0.1:4173";
 const localChrome = "/tmp/uat-chrome/chrome-linux64/chrome";
 const executablePath =
@@ -311,6 +312,35 @@ try {
       });
     },
   );
+  await check(
+    "homepage, Research search, and Writing lead to the same field notes",
+    async () => {
+      await visit("/");
+      await page
+        .getByRole("link", { name: "Read the engineering field notes" })
+        .click();
+      await page.waitForURL(base + fieldNotesPath);
+      const title = await page.locator("main h1").innerText();
+      assert.match(title, /^When Writing Code Stops Being the Bottleneck:/);
+      const canonical = await page
+        .locator('link[rel="canonical"]')
+        .getAttribute("href");
+      assert.equal(canonical, "https://richeverts.com" + fieldNotesPath);
+
+      await visit("/research");
+      await page.getByRole("searchbox").fill("writing code stops");
+      await page
+        .getByRole("button", { name: "Agent orchestration", exact: true })
+        .click();
+      assert.equal(await page.locator(".entry-card").count(), 1);
+      await page.getByRole("link", { name: title, exact: true }).click();
+      await page.waitForURL(base + fieldNotesPath);
+
+      await visit("/writing");
+      await page.locator(`main a[href="${fieldNotesPath}"]`).click();
+      await page.waitForURL(base + fieldNotesPath);
+    },
+  );
   await check("recording loads only after a visitor requests it", async () => {
     const response = await context.request.get(base + "/sitemap.xml");
     const xml = await response.text();
@@ -433,6 +463,7 @@ try {
         ["/", "home-desktop"],
         ["/about", "about-desktop"],
         ["/research", "research-desktop"],
+        [fieldNotesPath, "field-notes-desktop"],
         ["/speaking", "speaking-desktop"],
         ["/work/the-united-states-of-autism", "film-desktop"],
         ["/writing/on-terran-liberty", "book-desktop"],
@@ -523,6 +554,7 @@ try {
         ["/", "home-mobile"],
         ["/about", "about-mobile"],
         ["/research", "research-mobile"],
+        [fieldNotesPath, "field-notes-mobile"],
         [declarationPath, "declaration-mobile"],
         ["/timeline", "timeline-mobile"],
         ["/film", "film-mobile"],

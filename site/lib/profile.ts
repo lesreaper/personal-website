@@ -33,6 +33,8 @@ export const person = {
     "Artificial intelligence",
     "Simulation",
     "Software engineering",
+    "Engineering management",
+    "Autonomous software engineering",
     "Documentary filmmaking",
     "Autism and disability advocacy",
     "Assistive technology for dementia care",
@@ -50,7 +52,8 @@ export const person = {
     },
   ],
   hasOccupation: [
-    { "@type": "Occupation", name: "Researcher and AI engineer" },
+    { "@type": "Occupation", name: "AI researcher and engineer" },
+    { "@type": "Occupation", name: "Engineering leader" },
     { "@type": "Occupation", name: "Filmmaker" },
     { "@type": "Occupation", name: "Author" },
   ],
@@ -87,7 +90,8 @@ export const person = {
     },
     {
       "@type": "OrganizationRole",
-      roleName: "Co-founder, CEO, CTO, principal full-stack AI engineer, and engineering manager",
+      roleName:
+        "Co-founder, CEO, CTO, principal full-stack AI engineer, and engineering manager",
       startDate: "2020",
       endDate: "2024",
       affiliation: {

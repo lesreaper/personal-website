@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getEntries, toHref } from "../../lib/content";
+import { getEntries, isEngineeringFieldNote, toHref } from "../../lib/content";
 import Archive from "../components/Archive";
 import Arrow from "../components/Arrow";
 import styles from "../components/NarrativePage.module.css";
 import NarrativePage, { pageMetadata } from "../components/NarrativePage";
 import ProjectVisual from "../components/ProjectVisual";
+import ReadingLink from "../components/ReadingLink";
 import { speakingTopics, bios } from "../../lib/profile";
 const categories = {
   research: {
@@ -98,6 +99,10 @@ export default async function CategoryPage({
   const key = category as keyof typeof categories;
   const data = categories[key];
   const entries = getEntries(key);
+  const fieldNotes =
+    key === "writing"
+      ? getEntries("research").filter(isEngineeringFieldNote)
+      : [];
   return (
     <>
       {key === "research" ? (
@@ -219,6 +224,18 @@ export default async function CategoryPage({
                   </div>
                 </article>
               ))}
+            {fieldNotes.length > 0 && (
+              <aside>
+                <p className="eyebrow">From the Research collection</p>
+                {fieldNotes.map((entry) => (
+                  <p key={entry.slug}>
+                    <ReadingLink href={toHref(entry)}>
+                      {entry.title}
+                    </ReadingLink>
+                  </p>
+                ))}
+              </aside>
+            )}
           </div>
         ) : (
           <Archive entries={entries} label={data.label} />
