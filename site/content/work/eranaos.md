@@ -2,11 +2,11 @@
 title: "EranaOS"
 slug: "eranaos"
 category: "work"
-kind: "Archived agent-world exploration"
+kind: "Agent-world exploration"
 date: "2026-05-03"
 dateLabel: "May 3, 2026"
-status: "Archived"
-summary: "A persistent desktop-world exploration of agents, relationships, and everyday assistance."
+status: "Unfinished project"
+summary: "A proposed desktop world in which agents could form relationships and assist with everyday tasks."
 topics: ["Agents", "Simulation", "Human experience"]
 role: "Research and engineering lead"
 authors: ["Deep SIML Labs"]
@@ -20,8 +20,8 @@ EranaOS explored a persistent desktop environment in which agents could build re
 
 The project extends a recurring theme in Richard's work: what changes when an AI system is given an environment and continuity rather than only an isolated conversational turn?
 
-## Archived status
+## Project status
 
 Deep SIML now lists EranaOS as archived and states that active development has concluded as the lab focuses on simulation, optimization, and future physical research.
 
-This entry preserves the exploration as part of the engineering history. The original note describes the project's aims at launch; it should not be read as an offer of a currently maintained service.
+The project never reached a complete implementation. The launch note records its intended capabilities.

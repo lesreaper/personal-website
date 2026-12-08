@@ -2,10 +2,22 @@ import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { marked } from "marked";
+import { unlistedPaths } from "./visibility.mjs";
 
 export const categories = ["research", "work", "writing", "speaking"] as const;
 export type Category = (typeof categories)[number];
 export type Source = { label: string; url: string };
+export type ResearchResource = Source & {
+  type:
+    | "paper"
+    | "code"
+    | "release"
+    | "data"
+    | "demo"
+    | "video"
+    | "methods"
+    | "text";
+};
 export type Entry = {
   title: string;
   slug: string;
@@ -19,6 +31,11 @@ export type Entry = {
   role: string;
   authors: string[];
   sources: Source[];
+  resources?: ResearchResource[];
+  resourcesFrom?: string;
+  paperCredit?: { author: string; date: string; dateLabel: string };
+  includeEntry?: string;
+  unlisted?: boolean;
   featured?: boolean;
   videoId?: string;
   related?: string[];
@@ -43,7 +60,7 @@ export type Entry = {
 const contentRoot = path.join(process.cwd(), "content");
 
 function loadCategory(category: Category): Entry[] {
-  return readdirSync(path.join(contentRoot, category))
+  const entries = readdirSync(path.join(contentRoot, category))
     .filter((file) => file.endsWith(".md"))
     .map((file) => {
       const parsed = matter(
@@ -58,13 +75,29 @@ function loadCategory(category: Category): Entry[] {
       }
       return {
         ...data,
+        unlisted: unlistedPaths.has(toHref(data)),
         body: parsed.content.trim(),
         html: marked.parse(parsed.content, { async: false }),
       };
     });
+  for (const entry of entries) {
+    if (!entry.resourcesFrom) continue;
+    const source = entries.find(
+      (record) => record.slug === entry.resourcesFrom,
+    );
+    if (!source?.resources?.length || source.resourcesFrom || source.unlisted)
+      throw new Error(
+        `Invalid resource reference in ${entry.slug}: ${entry.resourcesFrom}`,
+      );
+    const combined = [...(entry.resources ?? []), ...source.resources];
+    entry.resources = [
+      ...new Map(combined.map((resource) => [resource.url, resource])).values(),
+    ];
+  }
+  return entries;
 }
 
-export function getEntries(category?: Category): Entry[] {
+export function getAllEntries(category?: Category): Entry[] {
   const entries = category
     ? loadCategory(category)
     : categories.flatMap(loadCategory);
@@ -73,8 +106,12 @@ export function getEntries(category?: Category): Entry[] {
   );
 }
 
+export function getEntries(category?: Category): Entry[] {
+  return getAllEntries(category).filter((entry) => !entry.unlisted);
+}
+
 export function getEntry(category: Category, slug: string): Entry | undefined {
-  return getEntries(category).find((entry) => entry.slug === slug);
+  return getAllEntries(category).find((entry) => entry.slug === slug);
 }
 
 export function toHref(entry: Pick<Entry, "category" | "slug">): string {
@@ -93,12 +130,35 @@ export function formatNumericDate(date: string): string {
   return date.replace(/^(\d{4})-(\d{2})-(\d{2})$/, "$2-$3-$1");
 }
 
+export function resourceMarkdown(entry: Entry): string[] {
+  return (entry.resources ?? []).map(
+    ({ label, url }) => `- [${label}](${url})`,
+  );
+}
+
 export function getMarkdown(entry: Entry): string {
+  const companion =
+    entry.includeEntry && getEntry(entry.category, entry.includeEntry);
+  if (
+    entry.includeEntry &&
+    (!companion || companion.unlisted || companion.includeEntry)
+  )
+    throw new Error(
+      `Invalid companion in ${entry.slug}: ${entry.includeEntry}`,
+    );
   return (
     [
       `# ${entry.title}`,
       `\n${entry.summary}`,
       `\nDate: ${entry.dateLabel}\nType: ${entry.kind}\nStatus: ${entry.status}\nCredit: ${entry.role}\nAuthors: ${entry.authors.join(", ")}`,
+      ...(entry.paperCredit
+        ? [
+            `Paper by ${entry.paperCredit.author} · ${entry.paperCredit.dateLabel}`,
+          ]
+        : []),
+      ...(entry.resources?.length
+        ? ["\n## Materials\n", ...resourceMarkdown(entry)]
+        : []),
       ...(entry.originalPublication
         ? [
             `\nPublicly released ${entry.dateLabel}, at ${entry.originalPublication.siteName}`,
@@ -107,6 +167,13 @@ export function getMarkdown(entry: Entry): string {
           ]
         : []),
       `\n${entry.body}`,
+      ...(companion
+        ? [
+            `\n## ${companion.title}\n`,
+            `${companion.authors.join(", ")} · ${companion.dateLabel} · [Standalone edition](${toHref(companion)}.md)\n`,
+            companion.body.replace(/^(#{2,5}) /gm, "#$1 "),
+          ]
+        : []),
       ...(entry.externalUrl
         ? [`\nOriginal site: [${entry.title}](${entry.externalUrl})`]
         : []),

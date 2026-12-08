@@ -10,7 +10,10 @@ summary: "Twelve philosophical essays on recursion, self-modeling, and meaning, 
 topics: ["Philosophy", "Cognition", "SIML"]
 role: "Author, publishing as The Operator"
 authors: ["The Operator"]
-externalUrl: "https://github.com/SIML-Life/siml-codex"
+resources:
+  - { type: text, label: "Read the twelve harmonics", url: "/archive" }
+  - { type: text, label: "April edition and supplements", url: "https://github.com/SIML-Life/siml-codex/tree/8b4dc954a07404f13896eeb1e165f1aa2ac7eedb" }
+  - { type: text, label: "Read the Myth Audit", url: "https://github.com/SIML-Life/siml-codex/blob/d844ea86e62f63ffd7cb34b18d23b5e90e1c1cbb/Myth_Prompt.md" }
 sources: [{"label": "SIML Codex repository", "url": "https://github.com/SIML-Life/siml-codex"}, {"label": "Lab context", "url": "https://www.siml.life/about"}]
 related: ["deep-siml-labs", "artificial-intelligence-is-for-amateurs", "on-terran-liberty"]
 ---

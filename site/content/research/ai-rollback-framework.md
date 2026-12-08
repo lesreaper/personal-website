@@ -10,6 +10,8 @@ summary: "A national-security framework organized around energy efficiency, esse
 topics: ["AI policy", "National security", "Embodied AI"]
 role: "Author"
 authors: ["Richard Everts"]
+resources:
+  - { type: paper, label: "Read the AIR paper (PDF)", url: "https://docs.google.com/document/d/1BRWmdjvRxBlk4N7K_0s83GGuiY72v5KE8vdNKOIPamg/export?format=pdf" }
 sources: [{"label": "Original paper", "url": "https://docs.google.com/document/d/1BRWmdjvRxBlk4N7K_0s83GGuiY72v5KE8vdNKOIPamg/edit"}, {"label": "Federalist Society symposium", "url": "https://fedsoc.org/conferences/the-future-of-law-in-an-ai-world"}]
 featured: true
 related: ["on-terran-liberty", "stardate-siml"]

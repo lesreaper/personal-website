@@ -2,6 +2,7 @@ import http from "node:http";
 import { createReadStream, existsSync, realpathSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { unlistedPaths } from "../lib/visibility.mjs";
 
 const root = path.resolve(
   fileURLToPath(new URL("../dist/client/", import.meta.url)),
@@ -112,6 +113,15 @@ export function createStaticServer() {
       return;
     }
     const target = resolveFile(pathname);
+    if (target && !development) {
+      const route =
+        "/" +
+        path
+          .relative(root, target)
+          .replace(/(?:\/index)?\.(?:html|md|rsc)$/, "");
+      if (unlistedPaths.has(route))
+        response.setHeader("X-Robots-Tag", "noindex");
+    }
     const fallback = [
       path.join(root, "404.html"),
       path.join(root, "404/index.html"),

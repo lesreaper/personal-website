@@ -12,9 +12,9 @@ In a later experiment, a one-bit signal helped a frozen V-JEPA 2 planner choose 
 
 ## What fits in memory
 
-By 2026 the unit of inquiry could be as small as a bit. On a single RTX 3060, a packed representation updated 256 independent binary lattices of 32³ sites at 12.08 times the rate of the tuned UInt8 CUDA baseline while the data stayed on the GPU. For 32 smaller lattices of 8³ sites, the ratio fell to 0.871. At that size the baseline was faster. [GPU study and limitations](https://www.siml.life/research/siml-gpu-capability)
+By 2026 the unit of inquiry could be as small as a bit. On a single RTX 3060, a packed representation updated 256 independent binary lattices of 32³ sites at 12.08 times the rate of the tuned UInt8 CUDA baseline while the data stayed on the GPU. For 32 smaller lattices of 8³ sites, the ratio fell to 0.871. At that size the baseline was faster. [GPU study and limitations](/research/gpu-lattice-updates)
 
-In a separate computational biology study, the lab advanced 8,100,736 simulated cellular signaling patches through six simulated seconds, compared with 6,022,368 for the Triton baseline under the same 6 GB memory ceiling and accuracy constraints. Both GPU studies are lab reports awaiting peer review. [Cellular simulation study](https://www.siml.life/research/siml-cuda-cell-capacity)
+In a separate computational biology study, the lab advanced 8,100,736 simulated cellular signaling patches through six simulated seconds, compared with 6,022,368 for the Triton baseline under the same 6 GB memory ceiling and accuracy constraints. Both GPU studies are lab reports awaiting peer review. [Cellular simulation study](/research/cellular-simulation-capacity)
 
 ## Where the questions lead
 

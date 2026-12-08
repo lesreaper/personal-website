@@ -361,6 +361,68 @@ try {
     assert.ok(await frame.getAttribute("title"));
   });
   await check(
+    "the SIML recording, full paper, and release are one action away",
+    async () => {
+      const watch = "https://www.youtube.com/watch?v=BoZ53PlaL74";
+      const embed =
+        'iframe[src^="https://www.youtube-nocookie.com/embed/BoZ53PlaL74"]';
+      const pages = [
+        "/research",
+        "/research/siml-demo",
+        "/research/artificial-intelligence-is-for-amateurs",
+        "/research/deep-siml-launch",
+      ];
+      const originalViewport = page.viewportSize();
+      try {
+        for (const width of [1440, 390]) {
+          await page.setViewportSize({ width, height: 900 });
+          for (const route of pages) {
+            await visit(route);
+            assert.equal(await page.locator(embed).count(), 0, route);
+            const feature = page.locator("main .entry-resources").first();
+            assert.ok(
+              await feature.locator(`a[href="${watch}"]`).isVisible(),
+              route,
+            );
+            assert.ok(
+              await feature
+                .locator('a[href$="/SIML_Core_Paper.pdf"]')
+                .isVisible(),
+              route,
+            );
+            assert.ok(
+              await feature
+                .locator('a[href*="SIML-Life/siml-release/releases/"]')
+                .isVisible(),
+              route,
+            );
+            const play = feature.getByRole("button").first();
+            await play.focus();
+            await play.press("Enter");
+            await page.locator(embed).waitFor();
+            assert.equal(await page.locator(embed).count(), 1, route);
+            await noOverflow(route);
+          }
+        }
+      } finally {
+        await page.setViewportSize(originalViewport);
+      }
+      const noJs = await browser.newContext({ javaScriptEnabled: false });
+      try {
+        const reader = await noJs.newPage();
+        for (const route of pages) {
+          await reader.goto(base + route);
+          assert.ok(
+            await reader.locator(`main a[href="${watch}"]`).first().isVisible(),
+            route,
+          );
+        }
+      } finally {
+        await noJs.close();
+      }
+    },
+  );
+  await check(
     "builder projects connect to Psychic Unicorn and original sources",
     async () => {
       for (const path of ["/", "/about"]) {

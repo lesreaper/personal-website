@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
@@ -49,11 +50,21 @@ export function pageMetadata(name: PageName): Metadata {
   };
 }
 
-export default function NarrativePage({ name }: { name: PageName }) {
+export default function NarrativePage({
+  name,
+  children,
+}: {
+  name: PageName;
+  children?: ReactNode;
+}) {
   const { title, eyebrow, description, sections } = readPage(name);
   const isFilm = name === "film";
   return (
-    <article className={styles.page}>
+    <article
+      className={
+        name === "research" ? `${styles.page} ${styles.research}` : styles.page
+      }
+    >
       <header className={styles.header}>
         <div className={styles.lead}>
           <p className="eyebrow">{eyebrow}</p>
@@ -81,6 +92,7 @@ export default function NarrativePage({ name }: { name: PageName }) {
             </figcaption>
           </figure>
         )}
+        {children}
       </header>
       {sections.map(({ heading, html }) => (
         <section className={styles.section} key={heading}>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import {
+  getAllEntries,
   getEntries,
   getEntry,
   isEngineeringFieldNote,
@@ -14,8 +15,12 @@ import ProjectVisual from "../../components/ProjectVisual";
 import Video from "../../components/Video";
 import EntryCard from "../../components/EntryCard";
 import Declaration from "../../components/Declaration";
+import EntryResources, {
+  recordingSource,
+} from "../../components/EntryResources";
+import ArticleProse from "../../components/ArticleProse";
 export function generateStaticParams() {
-  return getEntries().map(({ category, slug }) => ({ category, slug }));
+  return getAllEntries().map(({ category, slug }) => ({ category, slug }));
 }
 export const dynamicParams = false;
 export async function generateMetadata({
@@ -37,6 +42,7 @@ export async function generateMetadata({
   return {
     title: entry.title,
     description: entry.summary,
+    ...(entry.unlisted ? { robots: { index: false, follow: true } } : {}),
     alternates: { canonical: toHref(entry) },
     openGraph: {
       title: entry.title,
@@ -62,6 +68,16 @@ export async function generateMetadata({
   };
 }
 function structured(entry: Entry) {
+  const resources = entry.resources ?? [];
+  const materialUrls = resources
+    .filter((resource) => resource.type !== "video")
+    .map((resource) => new URL(resource.url, site.url).href);
+  const paper =
+    entry.paperCredit &&
+    resources.find((resource) => resource.type === "paper");
+  const videos = entry.resources?.filter(
+    (resource) => resource.type === "video",
+  );
   const types: Record<string, string> = {
     research:
       entry.kind.toLowerCase().includes("paper") ||
@@ -87,7 +103,7 @@ function structured(entry: Entry) {
   );
   return {
     "@context": "https://schema.org",
-    "@type": types[entry.category],
+    "@type": entry.paperCredit ? "CreativeWork" : types[entry.category],
     "@id": `${site.url}${toHref(entry)}#work`,
     name: entry.title,
     description: entry.summary,
@@ -96,6 +112,63 @@ function structured(entry: Entry) {
     datePublished: entry.date,
     keywords: entry.topics.join(", "),
     citation: entry.sources.map((source) => source.url),
+    ...(materialUrls.length > 0
+      ? {
+          mainEntityOfPage: {
+            "@type": "WebPage",
+            "@id": `${site.url}${toHref(entry)}`,
+            relatedLink: materialUrls,
+          },
+        }
+      : {}),
+    ...(entry.paperCredit && paper
+      ? {
+          about: {
+            "@type": "ScholarlyArticle",
+            name: entry.title,
+            author: {
+              "@type": "Person",
+              name: entry.paperCredit.author,
+              ...(entry.paperCredit.author === site.name
+                ? { "@id": `${site.url}/#person` }
+                : {}),
+            },
+            datePublished: entry.paperCredit.date,
+            url: new URL(paper.url, site.url).href,
+          },
+        }
+      : {}),
+    ...(videos?.length
+      ? {
+          video: videos.map((resource) => {
+            const source = recordingSource(resource);
+            return {
+              "@type": "VideoObject",
+              name: resource.label,
+              url: resource.url,
+              ...(source && "youtubeId" in source
+                ? {
+                    embedUrl: `https://www.youtube-nocookie.com/embed/${source.youtubeId}`,
+                    thumbnailUrl: `https://i.ytimg.com/vi/${source.youtubeId}/hqdefault.jpg`,
+                  }
+                : {}),
+              ...(source && "mp4" in source
+                ? {
+                    contentUrl: new URL(source.mp4, site.url).href,
+                    encodingFormat: "video/mp4",
+                  }
+                : {}),
+            };
+          }),
+        }
+      : {}),
+    ...(entry.includeEntry
+      ? {
+          hasPart: {
+            "@id": `${site.url}/${entry.category}/${entry.includeEntry}#work`,
+          },
+        }
+      : {}),
     ...(entry.videoId
       ? {
           embedUrl: `https://www.youtube-nocookie.com/embed/${entry.videoId}`,
@@ -167,6 +240,17 @@ export default async function DetailPage({
   const { category, slug } = await params;
   const entry = getEntry(category as Category, slug);
   if (!entry) notFound();
+  const included = entry.includeEntry
+    ? getEntry(entry.category, entry.includeEntry)
+    : undefined;
+  const resources = entry.resources ?? [];
+  const displayResources = entry.paperCredit
+    ? [
+        ...resources.filter((resource) => resource.type === "paper"),
+        ...resources.filter((resource) => resource.type !== "paper"),
+      ]
+    : resources;
+  const titleBreak = entry.paperCredit ? entry.title.indexOf(": ") : -1;
   const related = getEntries().filter((other) =>
     entry.related?.includes(other.slug),
   );
@@ -186,16 +270,52 @@ export default async function DetailPage({
             </a>
             <div className="detail-meta">
               <span className="eyebrow">{entry.kind}</span>
-              <span>{entry.dateLabel}</span>
+              {!entry.paperCredit && <span>{entry.dateLabel}</span>}
               <span className="tag">{entry.status}</span>
             </div>
-            <h1>{entry.title}</h1>
+            <h1 className={titleBreak >= 0 ? "paper-title" : undefined}>
+              {titleBreak >= 0 ? (
+                <>
+                  {entry.title.slice(0, titleBreak + 1)}{" "}
+                  <span>{entry.title.slice(titleBreak + 2)}</span>
+                </>
+              ) : (
+                entry.title
+              )}
+            </h1>
             <p className="detail-summary">{entry.summary}</p>
-            <div className="detail-byline">
-              <span>{entry.role}</span>
-              <span>{entry.authors.join(" · ")}</span>
-            </div>
+            {entry.paperCredit ? (
+              <div className="detail-byline paper-credits">
+                <p>
+                  Paper by {entry.paperCredit.author} ·{" "}
+                  <time dateTime={entry.paperCredit.date}>
+                    {entry.paperCredit.dateLabel}
+                  </time>
+                </p>
+                <p>
+                  Website article by {entry.authors.join(" · ")} ·{" "}
+                  <time dateTime={entry.date}>{entry.dateLabel}</time>
+                </p>
+              </div>
+            ) : (
+              <div className="detail-byline">
+                <span>{entry.role}</span>
+                <span>{entry.authors.join(" · ")}</span>
+              </div>
+            )}
           </header>
+          {resources.length > 0 && (
+            <div
+              className="detail-resources"
+              id={
+                resources.some((resource) => resource.type === "video")
+                  ? "recording"
+                  : undefined
+              }
+            >
+              <EntryResources resources={displayResources} />
+            </div>
+          )}
           {entry.category === "work" ? (
             <div className="detail-visual">
               <ProjectVisual slug={entry.slug} large />
@@ -210,9 +330,13 @@ export default async function DetailPage({
               />
             </div>
           ) : null}
-          {entry.videoId ? (
+          {entry.videoId &&
+          !resources.some((resource) => resource.type === "video") ? (
             <div className="detail-video">
-              <Video id={entry.videoId} title={entry.title} />
+              <Video
+                source={{ youtubeId: entry.videoId }}
+                title={entry.title}
+              />
               <a
                 className="text-link"
                 href={`https://www.youtube.com/watch?v=${entry.videoId}`}
@@ -223,7 +347,8 @@ export default async function DetailPage({
               </a>
             </div>
           ) : null}
-          {entry.externalUrl ? (
+          {entry.externalUrl &&
+          !resources.some((resource) => resource.url === entry.externalUrl) ? (
             <a
               className="text-link detail-external-link"
               href={entry.externalUrl}
@@ -253,10 +378,29 @@ export default async function DetailPage({
                 </a>
               ) : null}
             </aside>
-            <div
-              className="prose"
-              dangerouslySetInnerHTML={{ __html: entry.html }}
-            />
+            <div className="detail-reading">
+              <ArticleProse html={entry.html} />
+              {included && (
+                <section
+                  className="included-reading"
+                  aria-labelledby="included-title"
+                >
+                  <header>
+                    <p className="eyebrow">
+                      {included.kind} · {included.status}
+                    </p>
+                    <h2 id="included-title">
+                      <a href={toHref(included)}>{included.title}</a>
+                    </h2>
+                    <p>
+                      {included.authors.join(" · ")} ·{" "}
+                      <time dateTime={included.date}>{included.dateLabel}</time>
+                    </p>
+                  </header>
+                  <ArticleProse html={included.html} nested />
+                </section>
+              )}
+            </div>
           </div>
           <section className="sources-block">
             <p className="eyebrow">SOURCES & FURTHER EXPLORATION</p>
@@ -280,7 +424,7 @@ export default async function DetailPage({
           </section>
         </article>
       )}
-      {related.length && !entry.originalPublication ? (
+      {related.length > 0 && !entry.originalPublication ? (
         <section className="section related-section">
           <div className="section-heading">
             <div>

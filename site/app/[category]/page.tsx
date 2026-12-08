@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getEntries, isEngineeringFieldNote, toHref } from "../../lib/content";
 import Archive from "../components/Archive";
+import { toCardEntry } from "../components/EntryCard";
+import EntryResources from "../components/EntryResources";
 import Arrow from "../components/Arrow";
 import styles from "../components/NarrativePage.module.css";
 import NarrativePage, { pageMetadata } from "../components/NarrativePage";
@@ -99,6 +101,8 @@ export default async function CategoryPage({
   const key = category as keyof typeof categories;
   const data = categories[key];
   const entries = getEntries(key);
+  const demo =
+    key === "research" && entries.find((entry) => entry.slug === "siml-demo");
   const fieldNotes =
     key === "writing"
       ? getEntries("research").filter(isEngineeringFieldNote)
@@ -106,7 +110,23 @@ export default async function CategoryPage({
   return (
     <>
       {key === "research" ? (
-        <NarrativePage name="research" />
+        <NarrativePage name="research">
+          {demo && (
+            <section
+              className={styles.demonstration}
+              aria-labelledby="original-demo"
+            >
+              <h2 id="original-demo">
+                <a href={toHref(demo)}>The original SIML demonstration</a>
+              </h2>
+              <p>Follow a SIML agent as it forages in a voxel world.</p>
+              {demo.resources && <EntryResources resources={demo.resources} />}
+              <ReadingLink href="#research-collection">
+                Browse the research collection
+              </ReadingLink>
+            </section>
+          )}
+        </NarrativePage>
       ) : (
         <section className={`page-intro intro-${key}`}>
           <p className="eyebrow">
@@ -154,11 +174,14 @@ export default async function CategoryPage({
           )}
         </section>
       )}
-      <section className="section archive-section">
+      <section
+        className="section archive-section"
+        id={key === "research" ? "research-collection" : undefined}
+      >
         {key === "research" && (
           <div className="section-heading">
             <h2>
-              Papers and <em>experiments.</em>
+              The research <em>collection.</em>
             </h2>
           </div>
         )}
@@ -238,7 +261,7 @@ export default async function CategoryPage({
             )}
           </div>
         ) : (
-          <Archive entries={entries} label={data.label} />
+          <Archive entries={entries.map(toCardEntry)} label={data.label} />
         )}
       </section>
       {key === "speaking" ? (

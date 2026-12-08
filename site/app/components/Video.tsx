@@ -1,31 +1,59 @@
 "use client";
 import { useState } from "react";
-export default function Video({ id, title }: { id: string; title: string }) {
+
+export type RecordingSource = { youtubeId: string } | { mp4: string };
+
+function focusPlayer(frame: HTMLIFrameElement | HTMLVideoElement | null) {
+  frame?.focus();
+}
+export default function Video({
+  source,
+  title,
+  compact = false,
+  label = "Watch the recording",
+}: {
+  source: RecordingSource;
+  title: string;
+  compact?: boolean;
+  label?: string;
+}) {
   const [play, setPlay] = useState(false);
   return (
-    <div className="video-player">
+    <div className={compact && !play ? "compact-video-action" : "video-player"}>
       {play ? (
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1`}
-          title={title}
-          allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-        />
+        "mp4" in source ? (
+          <video
+            src={source.mp4}
+            controls
+            autoPlay
+            playsInline
+            aria-label={title}
+            ref={focusPlayer}
+          />
+        ) : (
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${source.youtubeId}?autoplay=1`}
+            title={title}
+            allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            ref={focusPlayer}
+          />
+        )
       ) : (
-        <button type="button" onClick={() => setPlay(true)}>
+        <button
+          type="button"
+          aria-label={label === title ? label : `${label}: ${title}`}
+          onClick={() => setPlay(true)}
+        >
           <span className="play-icon" aria-hidden="true">
             ▶
           </span>
           <span>
-            Watch the recording<small>{title}</small>
+            {label}
+            {!compact && label !== title && <small>{title}</small>}
           </span>
         </button>
       )}
-      <noscript>
-        <a href={`https://www.youtube.com/watch?v=${id}`}>
-          Watch {title} on YouTube
-        </a>
-      </noscript>
     </div>
   );
 }

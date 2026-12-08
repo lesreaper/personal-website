@@ -4,9 +4,11 @@ import sharp from "sharp";
 import matter from "gray-matter";
 import {
   formatNumericDate,
+  getAllEntries,
   getEntries,
   getMarkdown,
   isEngineeringFieldNote,
+  resourceMarkdown,
   toHref,
 } from "../lib/content.ts";
 
@@ -114,7 +116,7 @@ async function output(relative, value) {
   await writeFile(file, value);
 }
 
-for (const entry of entries)
+for (const entry of getAllEntries())
   await output(`${entry.category}/${entry.slug}.md`, getMarkdown(entry));
 
 for (const [name, { title, description, body }] of Object.entries(narratives)) {
@@ -145,7 +147,15 @@ for (const [category, description] of Object.entries(collectionDescriptions)) {
       `# ${category[0].toUpperCase()}${category.slice(1)}`,
       "",
       ...(category === "research"
-        ? [narratives.research.description, "", narratives.research.body]
+        ? [
+            narratives.research.description,
+            "\n## Original SIML demonstration\n",
+            ...resourceMarkdown(
+              entries.find((entry) => entry.slug === "siml-demo"),
+            ),
+            "",
+            narratives.research.body,
+          ]
         : [description]),
       `\nCanonical collection: ${site.url}/${category}`,
       ...(category === "speaking"
@@ -155,10 +165,10 @@ for (const [category, description] of Object.entries(collectionDescriptions)) {
         : []),
       ...entries
         .filter((entry) => entry.category === category)
-        .map(
-          (entry) =>
-            `\n## [${entry.title}](${site.url}${toHref(entry)}.md)\n\n${entry.summary}\n\n${entry.dateLabel} · ${entry.kind} · ${entry.status}\nCredit: ${entry.role}\nAuthors: ${entry.authors.join(", ")}`,
-        ),
+        .flatMap((entry) => [
+          `\n## [${entry.title}](${site.url}${toHref(entry)}.md)\n\n${entry.summary}\n\n${entry.dateLabel} · ${entry.kind} · ${entry.status}\nCredit: ${entry.role}\nAuthors: ${entry.authors.join(", ")}`,
+          ...(entry.resources?.length ? ["", ...resourceMarkdown(entry)] : []),
+        ]),
       ...(category === "writing" && fieldNotes.length
         ? [
             "\n## From the Research collection\n",
@@ -263,6 +273,8 @@ await output(
           authors,
           role,
           sources,
+          resources,
+          paperCredit,
           topics,
           externalUrl,
           originalPublication,
@@ -279,6 +291,11 @@ await output(
           authors,
           role,
           sources,
+          resources: resources?.map((resource) => ({
+            ...resource,
+            url: new URL(resource.url, site.url).href,
+          })),
+          paperCredit,
           topics,
           externalUrl,
           url: `${site.url}/${category}/${slug}`,
@@ -287,10 +304,10 @@ await output(
             originalPublication: { ...originalPublication, releaseDate: date },
           }),
           ...(related && {
-            relatedWorks: related.map(
-              (slug) =>
-                site.url + toHref(entries.find((entry) => entry.slug === slug)),
-            ),
+            relatedWorks: related
+              .map((slug) => entries.find((entry) => entry.slug === slug))
+              .filter(Boolean)
+              .map((entry) => site.url + toHref(entry)),
           }),
         }),
       ),
@@ -347,7 +364,7 @@ await output(
         `- [${entry.title}](${site.url}${toHref(entry)}.md): ${entry.kind}; ${entry.dateLabel}; ${entry.status}. ${entry.summary}`,
     ),
     "\n## Attribution",
-    "Research status and authorship are recorded individually. A preprint, reported lab benchmark, commentary, or historical prototype should not be described as independently validated research. Original bylines and source links take precedence over an inference of sole authorship.",
+    "Each research record identifies its authors and the kind of work they published. Follow its materials for the paper, experiment, recording, or release and the conditions under which it was produced.",
     "\n## Contact",
     `- [LinkedIn](${site.linkedin})`,
     `- [X](${site.x})`,
@@ -416,5 +433,5 @@ await output(
 );
 
 console.log(
-  `Generated ${entries.length} Markdown records, public biography, feeds, sitemap, and social card; resume exports are withdrawn.`,
+  "Generated Markdown editions, public biography, feeds, sitemap, and social card; resume exports are withdrawn.",
 );

@@ -1,24 +1,33 @@
 "use client";
 import { useState } from "react";
-import type { Entry } from "../../lib/content";
-import EntryCard from "./EntryCard";
+import EntryCard, { type CardEntry } from "./EntryCard";
 export default function Archive({
   entries,
   label,
 }: {
-  entries: Entry[];
+  entries: CardEntry[];
   label: string;
 }) {
   const [query, setQuery] = useState("");
   const [topic, setTopic] = useState("All");
   const topics = ["All", ...new Set(entries.flatMap((entry) => entry.topics))];
-  const filtered = entries.filter(
-    (entry) =>
+  const normalizedQuery = query.toLowerCase();
+  const filtered = entries.filter((entry) => {
+    const materials = (entry.resources ?? []).map(
+      ({ type, label }) => `${type} ${label}`,
+    );
+    const searchable = [
+      entry.title,
+      entry.summary,
+      entry.kind,
+      ...entry.topics,
+      ...materials,
+    ].join(" ");
+    return (
       (topic === "All" || entry.topics.includes(topic)) &&
-      `${entry.title} ${entry.summary} ${entry.topics.join(" ")} ${entry.kind}`
-        .toLowerCase()
-        .includes(query.toLowerCase()),
-  );
+      searchable.toLowerCase().includes(normalizedQuery)
+    );
+  });
   return (
     <>
       <div className="archive-tools">
@@ -54,7 +63,12 @@ export default function Archive({
       </p>
       <div className="archive-grid">
         {filtered.map((entry, index) => (
-          <EntryCard key={entry.slug} entry={entry} number={index + 1} />
+          <EntryCard
+            key={entry.slug}
+            entry={entry}
+            number={index + 1}
+            showResources
+          />
         ))}
       </div>
       {filtered.length === 0 ? (

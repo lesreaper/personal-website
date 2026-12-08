@@ -8,7 +8,7 @@ import {
 } from "node:fs";
 import path from "node:path";
 import { createHash } from "node:crypto";
-import { getEntries, toHref } from "../lib/content.ts";
+import { getAllEntries, getEntries, toHref } from "../lib/content.ts";
 import sharp from "sharp";
 import { marked } from "marked";
 import { resolveFile } from "./serve.mjs";
@@ -23,6 +23,8 @@ const profile = JSON.parse(
 );
 const origin = profile.site.url;
 const entries = getEntries();
+const allEntries = getAllEntries();
+const unlisted = allEntries.filter((entry) => entry.unlisted).map(toHref);
 assert.ok(entries.length > 0, "The archive must contain real entries.");
 const issues = [];
 function check(condition, message) {
@@ -97,7 +99,7 @@ function resolveRoute(route) {
 const declarationRoute = "/writing/declaration-of-terran-liberty";
 const bookRoute = "/writing/on-terran-liberty";
 const jsonLd = new Map();
-for (const route of routes) {
+for (const route of [...routes, ...unlisted]) {
   const file = resolveRoute(route);
   check(Boolean(file), `Missing rendered page: ${route}`);
   if (!file) continue;
@@ -123,8 +125,10 @@ for (const route of routes) {
   );
   check(/<h1(?:\s|>)/i.test(html), `${route}: main heading missing`);
   check(
-    !/noindex/i.test(html),
-    `${route}: public page unexpectedly marked noindex`,
+    /<meta\b(?=[^>]*name="robots")(?=[^>]*content="[^"]*noindex)[^>]*>/i.test(
+      html,
+    ) === unlisted.includes(route),
+    `${route}: robots metadata disagrees with listing status`,
   );
   const structured = [
     ...html.matchAll(
@@ -167,7 +171,7 @@ for (const file of ["index.html", "index.rsc", "index.md"]) {
     `${file}: homepage includes a named co-founder credit`,
   );
 }
-for (const entry of entries) {
+for (const entry of allEntries) {
   const route = toHref(entry);
   const work = jsonLd
     .get(route)
@@ -187,6 +191,13 @@ for (const entry of entries) {
       ["ScholarlyArticle", "CreativeWork"].includes(work?.["@type"]),
       route + ": research type missing",
     );
+  if (entry.paperCredit) {
+    check(
+      work?.about?.datePublished === entry.paperCredit.date &&
+        work.about.author?.name === entry.paperCredit.author,
+      route + ": paper authorship or publication month missing",
+    );
+  }
   if (entry.bookEdition)
     check(
       work?.isbn === entry.bookEdition.isbn,
@@ -225,7 +236,7 @@ for (const entry of entries) {
 }
 
 const slugs = new Set();
-for (const entry of entries) {
+for (const entry of allEntries) {
   const key = toHref(entry);
   check(!slugs.has(entry.slug), `Duplicate slug: ${entry.slug}`);
   slugs.add(entry.slug);
@@ -282,16 +293,39 @@ for (const entry of entries) {
     );
   for (const related of entry.related ?? [])
     check(
-      entries.some((record) => record.slug === related),
+      allEntries.some((record) => record.slug === related),
       `${key}: unknown related work ${related}`,
     );
   const markdownFile = resolveRoute(`${key}.md`);
   check(Boolean(markdownFile), `${key}: Markdown alternative missing`);
-  if (markdownFile)
+  if (markdownFile) {
+    const markdown = readFileSync(markdownFile, "utf8");
     check(
-      readFileSync(markdownFile, "utf8").includes(entry.body),
+      markdown.includes(entry.body),
       `${key}: Markdown does not match the source record`,
     );
+    for (const resource of entry.resources ?? []) {
+      check(
+        resource.label &&
+          [
+            "paper",
+            "code",
+            "release",
+            "data",
+            "demo",
+            "video",
+            "methods",
+            "text",
+          ].includes(resource.type) &&
+          /^(?:https:\/\/|\/(?!\/))/.test(resource.url),
+        `${key}: invalid resource ${resource.url}`,
+      );
+      check(
+        markdown.includes(resource.url),
+        `${key}: missing Markdown resource ${resource.label}`,
+      );
+    }
+  }
 }
 
 const parsedDocuments = new Map(
@@ -439,6 +473,30 @@ for (const route of routes)
     urls.some((url) => url.pathname === route),
     "Missing sitemap route: " + route,
   );
+for (const route of unlisted) {
+  for (const index of [
+    "sitemap.xml",
+    "feed.xml",
+    "llms.txt",
+    "profile.json",
+    "index.md",
+    "work.md",
+    "research.md",
+    "timeline.md",
+  ]) {
+    check(
+      !readFileSync(path.join(root, index), "utf8").includes(route),
+      `${index}: includes unlisted record ${route}`,
+    );
+  }
+  for (const [file, html] of parsedDocuments) {
+    if (file !== resolveRoute(route))
+      check(
+        !html.includes(`href="${route}"`),
+        `${path.relative(root, file)}: links to unlisted record ${route}`,
+      );
+  }
+}
 for (const file of [
   "llms.txt",
   "about.md",
@@ -517,5 +575,5 @@ if (issues.length) {
   process.exit(1);
 }
 console.log(
-  `Verified ${routes.length} pages, ${entries.length} sourced entries, internal links, JSON-LD, publishing artifacts, and resume withdrawal.`,
+  `Verified ${routes.length} listed pages and ${unlisted.length} unlisted, ${allEntries.length} sourced entries, internal links, JSON-LD, publishing artifacts, and resume withdrawal.`,
 );

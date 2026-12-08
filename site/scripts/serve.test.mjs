@@ -26,6 +26,11 @@ test("development is excluded from indexing; production remains crawlable", asyn
     assert.match(missing.headers.get("x-robots-tag"), /noindex/);
     delete process.env.SITE_ENVIRONMENT;
     assert.equal((await fetch(origin)).headers.get("x-robots-tag"), null);
+    for (const route of ["/work/eranaos", "/work/eranaos.md"]) {
+      const response = await fetch(origin + route);
+      assert.equal(response.status, 200, route);
+      assert.match(response.headers.get("x-robots-tag"), /noindex/);
+    }
     assert.doesNotMatch(
       await (await fetch(origin + "/robots.txt")).text(),
       /Disallow: \/\s*$/m,

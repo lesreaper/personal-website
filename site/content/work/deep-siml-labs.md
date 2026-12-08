@@ -22,11 +22,11 @@ Deep SIML Labs is Richard's independent research program at the intersection of 
 
 Richard leads the engineering and research program and publishes its work. His engineering work spans Rust and Python pipelines, a three-dimensional simulation stack, and research around the Free Energy Principle. The public archive brings those directions into individual papers, prototypes, technical notes, and code releases.
 
-## A research record that can change
+## From an embodied agent to a planning experiment
 
-Current work includes informational geometry, GPU studies of compressed representations, functional biological models, and the SIML Studio representation beta. The lab reports separate measurements for cellular-model capacity and binary-lattice update rates. Physical evaluation of alternative substrates is a later milestone. [Research and results](/research) · [Current priorities](/now) Earlier artificial-life framing and the EranaOS exploration remain accessible with historical or archived status.
+The original SIML agent moves through a voxel world, changing its memory as what it senses departs from its predictions. The recording lets you follow its movement alongside the model described in the companion paper. In the later V-JEPA 2 experiment, a single bit of surprise helped a planner choose a movement toward a target. [Watch the agent](/research/siml-demo) · [Read the agent paper](/research/artificial-intelligence-is-for-amateurs) · [Read the planning experiment](/research/siml-fepgate-vjepa2)
 
-That distinction matters: the archive is a record of questions and results over time. A prototype, a philosophical text, and a technical preprint each have a different role in the work.
+Current work includes informational geometry, GPU studies of compressed representations, functional biological models, and the SIML Studio representation beta. The lab reports separate measurements for cellular-model capacity and binary-lattice update rates. Physical evaluation of alternative substrates is a later milestone. [Research and results](/research) · [Current priorities](/now)
 
 ## The Operator
 

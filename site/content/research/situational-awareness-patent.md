@@ -10,6 +10,9 @@ summary: "A sensor-fusion architecture connecting multiple inputs to a shared re
 topics: ["Sensor fusion", "Spatial AI", "Systems architecture"]
 role: "Inventor"
 authors: ["Richard Everts"]
+resources:
+  - { type: paper, label: "Patent with drawings (PDF)", url: "https://patentimages.storage.googleapis.com/51/3e/82/89e9ff2988b910/US11388238.pdf" }
+  - { type: text, label: "Specification and claims", url: "https://patents.google.com/patent/US11388238B2/en" }
 sources: [{"label": "US11388238B2 patent record", "url": "https://patents.google.com/patent/US11388238B2/en"}]
 related: ["bestie-bot", "deep-siml-labs"]
 ---

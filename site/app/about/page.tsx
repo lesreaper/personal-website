@@ -68,7 +68,7 @@ export default function About() {
             Explore the design and engineering behind{" "}
             <a href="/work/psychic-unicorn">Psychic Unicorn</a>.
           </p>
-          <h3>{bios.engineeringJudgment.heading}</h3>
+          <h3 id="engineering-judgment">{bios.engineeringJudgment.heading}</h3>
           {bios.engineeringJudgment.paragraphs.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}

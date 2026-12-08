@@ -53,13 +53,15 @@ Optional fields are `featured` (boolean), `related` (an array of existing slugs)
 
 The content loader and release verifier check the fields, links, original sources, publication metadata, Markdown alternatives, and JSON-LD. Topic filters and search are generated from these same records. The full chronology and homepage milestones use the ordered timeline in `content/profile.json`. Landing pages share source prose in `content/pages/` with their Markdown editions.
 
+For Research, put the web reading edition in the body and give each available paper, recording, repository, or release a direct destination in `resources`. Each item has a `type`, `label`, and `url`. See `content/research/siml-demo.md` for an example. A companion entry can reuse those actions with `resourcesFrom` and include the full reading with `includeEntry`. Both fields take a slug in the same collection.
+
 ## Sources and identity
 
 Each work must have source links and explicit authorship and role information. Richard Everts also appears as Rich Everts, Richard C. Everts, and The Operator. Owner confirmation establishes the connection to The Operator; do not infer sole authorship from his publication or stewardship of lab work.
 
 Searches also return a New Zealand medical specialist named Richard Everts. A name match is insufficient. Before adding a record, match a known profile, affiliation, research subject, first-person account, or direct link from Richard's established work. Do not add the medical namesake's clinical publications or conference appearances.
 
-Preserve publication status: a preprint, prototype, reported lab benchmark, commentary, or archived position is not an independently validated finding. Keep historical work accessible and label its context. Verify individual award credits; the AIR Framework runner-up attribution is confirmed by the owner and his supplied resume.
+Describe the form of each publication and the evidence it provides. Dates establish when the work appeared. Earlier SIML experiments belong in the main Research collection. EranaOS is an unfinished project and stays available by direct link only. Verify individual award credits. The AIR Framework runner-up attribution is confirmed by the owner and his supplied resume.
 
 Do not invent missing recordings, assign unknown dates, aggregate cohort funding into a personal grant figure, or imply that a speaker acknowledged in proceedings is an article coauthor. Use source links when a recording is unavailable. New summaries should use original wording rather than reproducing external articles.
 
