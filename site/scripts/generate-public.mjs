@@ -25,7 +25,7 @@ const {
   operator,
   externalLinks,
 } = profile;
-const { engineeringFieldNotes, lancasterAI } = homepage;
+const { engineeringFieldNotes, lancasterAI, worldModels } = homepage;
 const publicRoot = path.join(process.cwd(), "public");
 const entries = getEntries();
 const fieldNotes = entries.filter(isEngineeringFieldNote);
@@ -65,7 +65,14 @@ const releaseRecord = [
   ...declaration.sources.map(({ label, url }) => `- [${label}](${url})`),
 ].join("\n\n");
 const narratives = {};
-for (const name of ["archive", "now", "contact", "film", "research"]) {
+for (const name of [
+  "archive",
+  "now",
+  "contact",
+  "film",
+  "research",
+  "world-models",
+]) {
   const { data, content } = matter(
     await readFile(
       new URL(`../content/pages/${name}.md`, import.meta.url),
@@ -120,11 +127,14 @@ async function output(relative, value) {
 for (const entry of getAllEntries())
   await output(`${entry.category}/${entry.slug}.md`, getMarkdown(entry));
 
-for (const [name, { title, description, body }] of Object.entries(narratives)) {
+for (const [name, { title, description, body, date }] of Object.entries(
+  narratives,
+)) {
   if (name === "research") continue;
+  const byline = date ? `By ${site.name} · ${date}\n\n` : "";
   await output(
     `${name}.md`,
-    `# ${title}\n\n${description}\n\nCanonical page: ${site.url}/${name}\n\n${body}\n`,
+    `# ${title}\n\n${byline}${description}\n\nCanonical page: ${site.url}/${name}\n\n${body}\n`,
   );
 }
 await output(
@@ -200,6 +210,7 @@ await output(
     `\n## [Deep SIML Labs](${site.url}/research.md)\n\n${homepage.researchBridge}`,
     `\n### ${engineeringFieldNotes.heading}\n\n${engineeringFieldNotes.body}`,
     `\n[${engineeringFieldNotes.linkLabel}](${site.url}${engineeringFieldNotes.href}.md)`,
+    `\n### [${worldModels.heading}](${site.url}/world-models.md)\n\n${worldModels.body}\n\n[Deep SIML Labs](${worldModels.labUrl})`,
     `\n## [Lancaster AI](${site.url}/work/lancaster-ai.md)\n\n${lancasterAI.lead}\n\n${lancasterAI.body}`,
     `\n[Find a meetup](${lancasterAI.meetupsUrl})`,
     `\n![${lancasterAI.photo.alt}](${site.url}${lancasterAI.photo.src})`,

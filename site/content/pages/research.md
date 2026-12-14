@@ -6,9 +6,11 @@ description: "What should an agent remember when it has little memory, little en
 
 ## Learning from surprise
 
+[From World Models to Functional Intelligence](/world-models) follows the question back to my 2019 work on sensors in the home and forward to the experiments I’m pursuing today.
+
 An early agent moved through a simulated world with a small store of memories. When an observation departed from its prediction, the agent could revise what it remembered. This gave me a place to explore an idea drawn from the Free Energy Principle (FEP) and a practical engineering question. Which changes actually help the agent act? [Original agent demonstration](/research/siml-demo)
 
-In a later experiment, a one-bit signal helped a frozen V-JEPA 2 planner choose movements toward a single target. In the lab’s 100-episode comparison, the mean final reaching error fell from 0.193 metres to 0.109 metres with the same planning budget. Per-step latency fell from 2.28 to 1.13 seconds. The energy estimate applies to that setup. [Planner benchmark and conditions](/research/siml-fepgate-vjepa2)
+In a later experiment, I proposed using a one-bit signal to guide a frozen V-JEPA 2 planner toward a single target. In the lab’s preliminary 100-episode comparison, the mean final reaching error fell from 0.193 metres to 0.109 metres with the same planning budget. Per-step latency fell from 2.28 to 1.13 seconds. The energy estimate applies to that setup. We used a surrogate predictor where action-conditioned weights were unavailable. Independent reproduction and upstream integration remain open. [Planner benchmark and conditions](/research/siml-fepgate-vjepa2)
 
 ## What fits in memory
 

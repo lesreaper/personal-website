@@ -74,6 +74,9 @@ export default function About() {
           ))}
           <h3>Deep SIML Labs</h3>
           <p>{bios.research}</p>
+          <ReadingLink href="/world-models">
+            From World Models to Functional Intelligence
+          </ReadingLink>
           <p>
             Follow the <a href="/research">published research</a> or explore the{" "}
             <a href="/archive">Codex archive</a>, including the original essays

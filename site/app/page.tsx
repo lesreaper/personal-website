@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 };
 const declarationDate = "2012-12-21";
 const declaration = "/writing/declaration-of-terran-liberty";
-const { engineeringFieldNotes, lancasterAI } = homepage;
+const { engineeringFieldNotes, lancasterAI, worldModels } = homepage;
 
 export default function Home() {
   return (
@@ -154,6 +154,26 @@ export default function Home() {
             </div>
           </div>
         </article>
+        <section
+          className="arc-pair arc-field-note"
+          aria-labelledby="world-models"
+        >
+          <div>
+            <p className="arc-kicker">World Models</p>
+            <h3 id="world-models">{worldModels.heading}</h3>
+          </div>
+          <div className="arc-feature-copy">
+            <p>{worldModels.body}</p>
+            <div className="arc-actions">
+              <ReadingLink href="/world-models">
+                Explore World Models
+              </ReadingLink>
+              <ReadingLink href={worldModels.labUrl}>
+                Deep SIML Labs
+              </ReadingLink>
+            </div>
+          </div>
+        </section>
       </section>
 
       <section

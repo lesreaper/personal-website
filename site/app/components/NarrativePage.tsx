@@ -7,31 +7,52 @@ import { marked } from "marked";
 import { site } from "../../lib/profile";
 import styles from "./NarrativePage.module.css";
 
-type PageName = "archive" | "now" | "film" | "contact" | "research";
+type PageName =
+  | "archive"
+  | "now"
+  | "film"
+  | "contact"
+  | "research"
+  | "world-models";
 
-function readPage(name: PageName) {
+export function parseSections(content: string, delimiter = /^## /m) {
+  return content
+    .trim()
+    .split(delimiter)
+    .slice(1)
+    .map((section) => {
+      const end = section.indexOf("\n");
+      return {
+        heading: section.slice(0, end).trim(),
+        body: section.slice(end).trim(),
+      };
+    });
+}
+
+export function NarrativeProse({ body }: { body: string }) {
+  return (
+    <div
+      className={styles.prose}
+      dangerouslySetInnerHTML={{
+        __html: marked.parse(body, { async: false }),
+      }}
+    />
+  );
+}
+
+export function readPage(name: PageName) {
   const file = path.join(process.cwd(), "content", "pages", name + ".md");
   const { data, content } = matter(readFileSync(file, "utf8"));
   return {
     title: String(data.title),
     description: String(data.description),
     eyebrow: String(data.eyebrow),
-    sections: content
-      .trim()
-      .split(/^## /m)
-      .slice(1)
-      .map((section) => {
-        const end = section.indexOf("\n");
-        return {
-          heading: section.slice(0, end).trim(),
-          html: marked.parse(section.slice(end).trim(), { async: false }),
-        };
-      }),
+    date: data.date as string | undefined,
+    sections: parseSections(content),
   };
 }
 
-export function pageMetadata(name: PageName): Metadata {
-  const page = readPage(name);
+export function pageMetadata(name: PageName, page = readPage(name)): Metadata {
   return {
     title: page.title,
     description: page.description,
@@ -94,13 +115,10 @@ export default function NarrativePage({
         )}
         {children}
       </header>
-      {sections.map(({ heading, html }) => (
+      {sections.map(({ heading, body }) => (
         <section className={styles.section} key={heading}>
           <h2>{heading}</h2>
-          <div
-            className={styles.prose}
-            dangerouslySetInnerHTML={{ __html: html }}
-          />
+          <NarrativeProse body={body} />
         </section>
       ))}
       <script

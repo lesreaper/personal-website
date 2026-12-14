@@ -5,7 +5,7 @@ category: "research"
 kind: "Benchmark"
 date: "2025-10-15"
 dateLabel: "October 15, 2025"
-status: "Reported benchmark"
+status: "Preliminary lab benchmark"
 summary: "A lab experiment coupling a one-bit surprise gate to a frozen latent planner."
 topics: ["Embodied AI", "World models", "Efficiency"]
 role: "Author and researcher"
@@ -29,6 +29,8 @@ related: ["from-pixels-to-predictive-codes", "deep-siml-labs", "how-minds-get-sm
 ---
 
 “One bit to rule the planner: SIML FEPGate + V-JEPA 2” was published by Richard Everts in the [Deep SIML Labs publication record](https://www.siml.life/research/VJEPA2-siml-fepgate).
+
+The figures below are preliminary. The report describes using an action-aware surrogate when V-JEPA 2-AC weights were unavailable. Independent reproduction with the intended weights and integration into the upstream planner remain unresolved. The [October 15, 2025 pull request](https://github.com/facebookresearch/vjepa2/pull/98) documents the proposal and implies no endorsement by Meta. [See the wider world models research program](/world-models).
 
 > **TL;DR** - We added a one-bit **surprise gate** (*FEPGate*) from our **SIML** cognitive sidecar to the frozen **V-JEPA 2** planning loop.  With **zero retraining** and the **same CEM/MPC budget**, that tiny hook reshapes the latent energy surface and delivers big wins:
 >

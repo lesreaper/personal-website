@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 460" fill="none">
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <path d="M20 0H0V20" stroke="#89b9af" stroke-opacity=".56"/>
+    </pattern>
+    <linearGradient id="surface" x2="1" y2="1">
+      <stop stop-color="#6f9991" stop-opacity=".04"/>
+      <stop offset="1" stop-color="#6f9991" stop-opacity=".27"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#ffc981" stop-opacity=".5"/>
+      <stop offset="1" stop-color="#d7a35d" stop-opacity="0"/>
+    </radialGradient>
+    <g id="plane" transform="matrix(1 .44 -1 .44 240 0)">
+      <rect width="200" height="200" fill="url(#surface)"/>
+      <rect width="200" height="200" fill="url(#grid)" stroke="#8fb3a8"/>
+      <circle cx="100" cy="100" r="80" stroke="#98c2b6" opacity=".6"/>
+      <circle cx="100" cy="100" r="60" stroke="#98c2b6" opacity=".45"/>
+    </g>
+    <g id="point">
+      <circle r="33" fill="url(#light)"/>
+      <circle r="11" stroke="#d7a35d"/>
+      <circle r="4.5" fill="#ffe4b5"/>
+    </g>
+  </defs>
+  <path d="M40 100V364M440 100V364M240 12V452" stroke="#95b5ac" stroke-dasharray="2 6"/>
+  <use href="#plane" y="276"/>
+  <use href="#plane" y="188"/>
+  <use href="#plane" y="100"/>
+  <use href="#plane" y="12"/>
+  <path d="M120 364C120 314 180 306 240 294S366 218 320 188S194 136 220 91" stroke="#e5b272" stroke-width="2"/>
+  <use href="#point" x="120" y="364"/>
+  <use href="#point" x="240" y="294"/>
+  <use href="#point" x="320" y="188"/>
+  <use href="#point" x="220" y="91"/>
+</svg>

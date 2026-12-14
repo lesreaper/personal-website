@@ -27,6 +27,7 @@ export default function Footer() {
       </div>
       <nav className="arc-footer-nav" aria-label="Explore the site">
         <a href="/timeline">Timeline</a>
+        <a href="/world-models">World Models</a>
         <a href="/research">Research</a>
         <a href="/work">Projects</a>
         <a href="/writing">Writing</a>

@@ -31,6 +31,11 @@ export const person = {
   sameAs: [site.linkedin, site.x, site.github],
   knowsAbout: [
     "Artificial intelligence",
+    "World models",
+    "Sensor fusion",
+    "Predictive cognition",
+    "Dynamic causal geometry",
+    "Holographic Functional Intelligence",
     "Simulation",
     "Software engineering",
     "Engineering management",

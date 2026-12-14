@@ -73,6 +73,7 @@ function privacy(text, name, strictPhone = false) {
 
 const routes = [
   "/",
+  "/world-models",
   "/research",
   "/work",
   "/writing",
@@ -150,6 +151,17 @@ for (const route of [...routes, ...unlisted]) {
 }
 
 const personId = origin + "/#person";
+const program = jsonLd.get("/world-models");
+const article = program?.find((node) => node["@type"] === "Article");
+check(
+  article?.author?.["@id"] === personId &&
+    article?.url === origin + "/world-models" &&
+    article?.headline === "From World Models to Functional Intelligence" &&
+    program.some(
+      (node) => node["@type"] === "Person" && node["@id"] === personId,
+    ),
+  "World Models article must identify Richard Everts as its author",
+);
 const person = jsonLd
   .get("/about")
   ?.find((node) => node["@type"] === "ProfilePage")?.mainEntity;
@@ -426,6 +438,7 @@ for (const required of [
   "llms.txt",
   "profile.json",
   "index.md",
+  "world-models.md",
   "research.md",
   "work.md",
   "writing.md",

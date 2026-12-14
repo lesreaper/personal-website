@@ -140,7 +140,13 @@ try {
       await visit("/");
       assert.equal(await page.locator("h1").count(), 1);
       assert.match(await page.locator("main").innerText(), /Richard\s+Everts/i);
-      for (const label of ["Timeline", "Research", "Writing", "About"])
+      for (const label of [
+        "Timeline",
+        "World Models",
+        "Research",
+        "Writing",
+        "About",
+      ])
         assert.equal(
           await page
             .getByRole("navigation", { name: "Main navigation" })
@@ -185,6 +191,56 @@ try {
       });
     },
   );
+  await check("World Models navigation and research sources", async () => {
+    const viewport = page.viewportSize();
+    try {
+      for (const width of [1440, 601, 390]) {
+        await page.setViewportSize({ width, height: 900 });
+        await visit("/");
+        await noOverflow("/");
+        for (const region of ["main", "footer"])
+          assert.ok(
+            await page.locator(region + ' a[href="/world-models"]').isVisible(),
+          );
+        const menu = page.getByRole("button", { name: "Menu" });
+        if (width === 390) await menu.click();
+        const link = page.locator('#main-navigation a[href="/world-models"]');
+        await link.press("Enter");
+        await page.waitForURL(base + "/world-models");
+        assert.equal(await link.getAttribute("aria-current"), "page");
+        if (width === 390)
+          assert.equal(await menu.getAttribute("aria-expanded"), "false");
+        await noOverflow("/world-models");
+        assert.equal(
+          await page.locator('meta[property="og:url"]').getAttribute("content"),
+          "https://richeverts.com/world-models",
+        );
+        assert.ok(
+          await page
+            .locator('main a[href="https://www.siml.life/world-models"]')
+            .isVisible(),
+        );
+        assert.equal(
+          await page.locator("h1").textContent(),
+          "From World Models to Functional Intelligence",
+        );
+        assert.equal(
+          await page
+            .locator(
+              '#scientific-convergence a[href^="https://arxiv.org/abs/"]',
+            )
+            .count(),
+          5,
+        );
+        await page
+          .locator('main nav a[href="#holographic-functional-intelligence"]')
+          .click();
+        assert.ok(page.url().endsWith("#holographic-functional-intelligence"));
+      }
+    } finally {
+      await page.setViewportSize(viewport);
+    }
+  });
   await check("keyboard skip link reaches the main content", async () => {
     await visit("/");
     await page.keyboard.press("Tab");
@@ -529,6 +585,7 @@ try {
         ["/", "home-desktop"],
         ["/about", "about-desktop"],
         ["/research", "research-desktop"],
+        ["/world-models", "world-models-desktop"],
         [fieldNotesPath, "field-notes-desktop"],
         ["/speaking", "speaking-desktop"],
         ["/work/the-united-states-of-autism", "film-desktop"],
@@ -620,6 +677,7 @@ try {
         ["/", "home-mobile"],
         ["/about", "about-mobile"],
         ["/research", "research-mobile"],
+        ["/world-models", "world-models-mobile"],
         [fieldNotesPath, "field-notes-mobile"],
         [declarationPath, "declaration-mobile"],
         ["/timeline", "timeline-mobile"],
@@ -668,6 +726,16 @@ try {
       );
       await staticPage.goto(base + "/research");
       assert.ok((await staticPage.locator(".entry-card h3 a").count()) > 3);
+      await staticPage.goto(base + "/world-models");
+      assert.equal(
+        await staticPage.locator("#research-chronology h3").count(),
+        6,
+      );
+      assert.ok(
+        await staticPage
+          .locator('#research-chronology a[href*="US11388238B2"]')
+          .isVisible(),
+      );
       await staticPage.goto(base + declarationPath + "#article-7");
       assert.equal(
         await staticPage.locator(".document-transcription ol > li").count(),

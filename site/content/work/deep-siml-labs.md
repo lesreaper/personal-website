@@ -26,7 +26,7 @@ Richard leads the engineering and research program and publishes its work. His e
 
 The original SIML agent moves through a voxel world, changing its memory as what it senses departs from its predictions. The recording lets you follow its movement alongside the model described in the companion paper. In the later V-JEPA 2 experiment, a single bit of surprise helped a planner choose a movement toward a target. [Watch the agent](/research/siml-demo) · [Read the agent paper](/research/artificial-intelligence-is-for-amateurs) · [Read the planning experiment](/research/siml-fepgate-vjepa2)
 
-Current work includes informational geometry, GPU studies of compressed representations, functional biological models, and the SIML Studio representation beta. The lab reports separate measurements for cellular-model capacity and binary-lattice update rates. Physical evaluation of alternative substrates is a later milestone. [Research and results](/research) · [Current priorities](/now)
+Current work includes informational geometry, GPU studies of compressed representations, functional biological models, and the SIML Studio representation beta. The lab reports separate measurements for cellular-model capacity and binary-lattice update rates. Physical evaluation of alternative substrates is a later milestone. [World models and functional intelligence](/world-models) · [Research and results](/research) · [Current priorities](/now)
 
 ## The Operator
 

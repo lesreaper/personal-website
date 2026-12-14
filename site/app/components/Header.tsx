@@ -3,6 +3,7 @@ import { useState } from "react";
 import { usePathname } from "next/navigation";
 const links = [
   ["Timeline", "/timeline"],
+  ["World Models", "/world-models"],
   ["Research", "/research"],
   ["Writing", "/writing"],
   ["About", "/about"],

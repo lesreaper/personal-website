@@ -9,6 +9,11 @@
     "github": "https://github.com/lesreaper"
   },
   "homepage": {
+    "worldModels": {
+      "heading": "Exploring the structure of intelligence since 2019",
+      "body": "I started with a four-dimensional model of a room, part of a home monitoring system I patented. Today, through predictive world models and Holographic Functional Intelligence, I’m asking what a machine needs to remember to anticipate a change and adapt to it.",
+      "labUrl": "https://www.siml.life/world-models"
+    },
     "engineeringFieldNotes": {
       "eyebrow": "Applied AI / Engineering leadership",
       "heading": "When writing code stops being the bottleneck.",
@@ -96,6 +101,14 @@
       "description": "At our first Lancaster AI meetup at Pubforge in January, I introduced perceptrons and Wes Roberts showed how his team used AI at BrandYourself. In the fall, I taught the introductory group at AI Saturdays and Wes led the advanced group.",
       "href": "/speaking",
       "label": "Talks and recordings",
+      "featured": false
+    },
+    {
+      "year": "2019",
+      "title": "A room in four dimensions",
+      "description": "June 3 is the priority date for my home monitoring patent. The work began with a question about how to combine observations from different sensors as a room changes over time.",
+      "href": "/world-models#research-chronology",
+      "label": "From World Models to Functional Intelligence",
       "featured": false
     },
     {

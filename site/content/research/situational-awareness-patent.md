@@ -21,7 +21,9 @@ related: ["bestie-bot", "deep-siml-labs"]
 
 US11388238B2 names Richard Everts as the inventor of a system for localized situational awareness using multiple sensor types and a four-dimensional state representation.
 
-The application was filed on May 7, 2020, and the patent was granted on July 12, 2022. Bestie Bot is identified as the original assignee in the public record.
+The record lists June 3, 2019 as the priority date. The application was filed on May 7, 2020, and published on December 3, 2020. The patent was granted on July 12, 2022. Bestie Bot is identified as the original assignee in the public record.
+
+[Follow Richard’s subsequent research into world models](/world-models#research-chronology).
 
 ## Read the technical record
 
