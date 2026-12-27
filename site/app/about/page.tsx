@@ -3,7 +3,7 @@ import { bios, credentials, person, site } from "../../lib/profile";
 import ReadingLink from "../components/ReadingLink";
 
 export const metadata: Metadata = {
-  title: "Richard Everts — Biography",
+  title: { absolute: "Richard Everts (Rich Everts) — Biography and AI Research" },
   description: bios.short,
   alternates: { canonical: "/about", types: { "text/markdown": "/about.md" } },
 };
@@ -37,6 +37,12 @@ export default function About() {
           <h2>
             A life in <em>questions.</em>
           </h2>
+          <p>
+            Richard Everts, also known as Rich Everts, founded{" "}
+            <a href="/work/lancaster-ai">Lancaster AI</a> in Pennsylvania and{" "}
+            <a href="/research">Deep SIML Labs</a>, where he studies how machines
+            learn from their surroundings.
+          </p>
           <p>{bios.extended}</p>
           <ReadingLink href="/writing/declaration-of-terran-liberty">
             Read the 2012 declaration
@@ -118,6 +124,7 @@ export default function About() {
           __html: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "ProfilePage",
+            "@id": site.url + "/about",
             url: site.url + "/about",
             mainEntity: person,
           }).replace(/</g, "\\u003c"),

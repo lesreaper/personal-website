@@ -113,6 +113,23 @@ export function createStaticServer() {
       return;
     }
     const target = resolveFile(pathname);
+    // Only consolidate aliases when they resolve to the same public page.
+    if (target && !development && /\.(html|md)$/.test(target)) {
+      const relative = path.relative(root, target).split(path.sep).join("/");
+      const clean = "/" + relative.replace(/\.(html|md)$/, "")
+        .replace(/(^|\/)index$/, "");
+      const canonical = clean.split("/").map(encodeURIComponent).join("/");
+      const html = resolveFile(clean);
+      if (html?.endsWith(".html") && !unlistedPaths.has(clean)) {
+        if (target.endsWith(".md")) {
+          response.setHeader("Link", `<https://richeverts.com${canonical}>; rel="canonical"`);
+        } else if (target === html && url.pathname !== canonical) {
+          response.writeHead(308, { Location: "https://richeverts.com" + canonical + url.search });
+          response.end();
+          return;
+        }
+      }
+    }
     if (target && !development) {
       const route =
         "/" +

@@ -105,6 +105,9 @@ for (const route of [...routes, ...unlisted]) {
   check(Boolean(file), `Missing rendered page: ${route}`);
   if (!file) continue;
   const html = readFileSync(file, "utf8");
+  if (route === "/") {
+    check(/<title>Richard Everts[^<]*AI Researcher/.test(html), "Homepage identity missing");
+  }
   check(
     /<html[^>]*lang="en"/.test(html),
     `${route}: English document language missing`,
@@ -473,6 +476,11 @@ for (const name of ["social.png", "declaration-social.png"]) {
     issues.push(name + " cannot be decoded");
   }
 }
+const robots = readFileSync(path.join(root, "robots.txt"), "utf8");
+check(
+  robots.trim() === `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml`,
+  "Review public crawler permissions and canonical sitemap location",
+);
 const sitemap = readFileSync(path.join(root, "sitemap.xml"), "utf8");
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
   (match) => new URL(match[1]),

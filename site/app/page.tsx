@@ -5,6 +5,8 @@ import { formatNumericDate } from "../lib/content";
 import { homepage, operator, site } from "../lib/profile";
 
 export const metadata: Metadata = {
+  title: { absolute: "Richard Everts — AI Researcher and Engineering Leader" },
+  description: site.description,
   alternates: { canonical: "/", types: { "text/markdown": "/index.md" } },
 };
 const declarationDate = "2012-12-21";

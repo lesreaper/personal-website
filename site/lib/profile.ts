@@ -20,15 +20,15 @@ export const publisher = {
   "@type": "Person",
   "@id": `${site.url}/#person`,
   name: site.name,
+  alternateName: ["Rich Everts", "Richard C. Everts", "The Operator"],
+  sameAs: [site.linkedin, site.x, site.github],
   url: `${site.url}/about`,
 };
 
 export const person = {
   "@context": "https://schema.org",
   ...publisher,
-  alternateName: ["Rich Everts", "Richard C. Everts", "The Operator"],
   description: bios.short,
-  sameAs: [site.linkedin, site.x, site.github],
   knowsAbout: [
     "Artificial intelligence",
     "World models",
